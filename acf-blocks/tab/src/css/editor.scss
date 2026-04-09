@@ -1,0 +1,29 @@
+@use "sass:meta";
+@use "helpers/init" as *;
+
+.editor-styles-wrapper {
+	@include meta.load-css("style");
+}
+
+.block-tab {
+	&__collapsable {
+		display: block !important;
+	}
+
+	&__top {
+		display: block !important;
+		text-align: left;
+
+		.block-tabs--inline & {
+			padding: 0 0 r(20) !important;
+		}
+
+		.block-tabs--vertical & {
+			padding-bottom: 0 !important;
+		}
+	}
+
+	&__control {
+		display: none;
+	}
+}

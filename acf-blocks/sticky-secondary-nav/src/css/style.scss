@@ -1,0 +1,114 @@
+@use "helpers/init" as *;
+
+%block-sticky-secondary-nav-label {
+	@include t6(false);
+	padding-block: $spacing-3xs !important; // Important to override btn-rest padding reset.
+}
+
+.block-sticky-secondary-nav {
+	@include admin-bar-top(var(--headerHeightFull));
+
+	& {
+		position: sticky;
+		top: var(--headerHeightFull); // stylelint-disable-line
+		z-index: 999;
+	}
+
+	&__label {
+		@extend %block-sticky-secondary-nav-label;
+
+		@include media-breakpoint-down(lg) {
+			display: none;
+		}
+	}
+
+	&__mobile-trigger {
+		@include btn-reset;
+		@include icon-font($icon-chevron-down, 24);
+		display: flex;
+		flex: 1 0 0;
+		gap: $spacing-xs;
+		justify-content: space-between;
+		align-items: center;
+		text-align: left;
+
+		@include media-breakpoint-up(lg) {
+			display: none;
+		}
+
+		@extend %block-sticky-secondary-nav-label;
+	}
+
+	&__wrapper {
+		display: flex;
+		gap: $spacing-lg;
+		justify-content: center;
+		align-items: center;
+	}
+
+	&__menu-wrapper {
+		background: var(--general-bg);
+
+		@include media-breakpoint-down(lg) {
+			position: absolute;
+			top: 100%;
+			display: none;
+			width: 100%;
+		}
+
+		@include media-breakpoint-up(lg) {
+			display: block !important; // Important to override display: none defined inline.
+			height: unset;
+		}
+	}
+
+	&__menu {
+		display: flex;
+		gap: $spacing-md;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		@include media-breakpoint-down(lg) {
+			top: 100%;
+			flex-direction: column;
+			gap: 0;
+			padding: $spacing-3xs $spacing-page-margins $spacing-2xs;
+		}
+	}
+
+	&__menu-link {
+		@include action-button(false);
+		display: inline-block;
+		padding-block: $spacing-4xs;
+		color: var(--text-menu-item);
+		text-decoration: none;
+		border-bottom: 1px solid transparent;
+		transition: all 0.4s ease-in-out;
+
+		@include media-breakpoint-down(lg) {
+			width: 100%;
+			padding-block: $spacing-3xs;
+			border-bottom: 0;
+		}
+
+		&.is-active {
+			color: var(--text-menu-item-current-page);
+			border-color: var(--text-menu-item-current-page);
+		}
+
+		@include hover {
+			color: var(--text-menu-item-current-page);
+		}
+	}
+}
+
+section[id] {
+	scroll-margin-top: calc(var(--headerHeightFull) + var(--secondaryNavHeight)); // stylelint-disable-line
+
+	.admin-bar & {
+		@media screen and (max-width: 600px) {
+			scroll-margin-top: calc(var(--headerHeightFull) + var(--secondaryNavHeight) - 46px); // stylelint-disable-line
+		}
+	}
+}

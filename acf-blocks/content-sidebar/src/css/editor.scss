@@ -1,0 +1,31 @@
+@use "sass:meta";
+@use "helpers/init" as *;
+
+.editor-styles-wrapper {
+	@include meta.load-css("style");
+
+	.block-content-sidebar {
+		&__wrapper {
+			display: block;
+
+			> .acf-innerblocks-container {
+				display: grid;
+				grid-template-columns: cols(7) cols(5);
+				grid-column-gap: $spacing-column-gap;
+				align-items: flex-start;
+
+				> .wp-block-acf-supertext {
+					grid-column: 1 / 3;
+				}
+
+				> .wp-block-acf-content {
+					grid-column: 1 / 2;
+				}
+
+				> .wp-block-acf-sidebar {
+					grid-column: 2 / 3;
+				}
+			}
+		}
+	}
+}

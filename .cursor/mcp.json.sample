@@ -1,0 +1,40 @@
+{
+	"mcpServers": {
+		"filesystem": {
+			"command": "npx",
+			"args": [
+				"-y",
+				"@modelcontextprotocol/server-filesystem",
+				"${ALLOWED_FILESYSTEM_PATH}"
+			]
+		},
+		"brave-search": {
+			"command": "npx",
+			"args": [
+				"-y",
+				"@modelcontextprotocol/server-brave-search"
+			],
+			"env": {
+				"BRAVE_API_KEY": "${BRAVE_API_KEY}"
+			}
+		},
+		"playwright": {
+			"command": "npx @playwright/mcp@latest"
+		},
+		"figma": {
+			"url": "https://mcp.figma.com/mcp"
+		},
+		"impulse-abilities": {
+			"command": "npx",
+			"args": ["-y", "@automattic/mcp-wordpress-remote"],
+			"env": {
+				"NODE_TLS_REJECT_UNAUTHORIZED": "0",
+				"WP_API_URL": "https://{LOCAL_URL_WITH_TRUSTED_CERT}/wp-json/impulse-abilities/mcp",
+				"WP_API_USERNAME": "{WP_USERNAME}",
+				"WP_API_PASSWORD": "{WP_APPLICATION_PASSWORD}",
+				"LOG_FILE": "{ABS_PATH_TO_LOG_FILE}",
+				"OAUTH_ENABLED": "false"
+			}
+		}
+	}
+}

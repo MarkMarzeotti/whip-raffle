@@ -1,0 +1,59 @@
+@use "helpers/init" as *;
+
+.block-cta-card {
+	$self: &;
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	width: 100%;
+	min-height: $attributes-containers-cta-min-height;
+	padding: $spacing-2xl $spacing-lg $spacing-lg;
+	border-radius: $border-radius-lg;
+	overflow: hidden;
+
+	&--has-overlay::before {
+		content: "";
+		position: absolute;
+		top: 0;
+		left: 0;
+		z-index: 1;
+		width: 100%;
+		height: 100%;
+		background: linear-gradient(202deg, rgba(0, 0, 0, 0) 22.7%, rgba(0, 0, 0, 0.9) 76.78%);
+	}
+
+	&.aligncenter {
+		#{$self}__content {
+			align-items: center;
+			margin-inline: auto;
+			text-align: center;
+		}
+
+		.block-buttons {
+			justify-content: center;
+		}
+	}
+
+	&__content {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		flex: 1 0 0;
+		flex-direction: column;
+		justify-content: flex-end;
+		max-width: r(670px);
+		padding-right: $spacing-3xs;
+	}
+
+	&__img-container {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
+	}
+}

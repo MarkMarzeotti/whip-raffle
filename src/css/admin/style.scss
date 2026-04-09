@@ -1,0 +1,76 @@
+@use "helpers/init" as *;
+@use "sass:color";
+
+#adminmenuback,
+#adminmenu,
+#adminmenuwrap {
+	background: $general-bg-dark !important;
+}
+
+li.wp-has-submenu::after {
+	border-right-color: transparent !important;
+}
+
+#adminmenu {
+	div.wp-menu-image::before,
+	.wp-menu-image.svg {
+		opacity: 0.8 !important;
+	}
+
+	div.wp-menu-image::before {
+		color: $buttons-primary-icon-white !important;
+	}
+
+	.wp-menu-image.svg {
+		filter: brightness(0) invert(1) !important;
+	}
+
+	.wp-submenu {
+		color: $text-link-dark !important;
+		background: color.adjust($general-bg-dark, $alpha: -0.04) !important;
+	}
+
+	a.menu-top:hover,
+	a.menu-top:focus,
+	.opensub a.menu-top {
+		color: $text-link-hover-dark !important;
+		background: color.adjust($general-bg-dark, $alpha: -0.04) !important;
+
+		div.wp-menu-image::before,
+		.wp-menu-image.svg {
+			opacity: 1 !important;
+		}
+	}
+
+	.wp-has-current-submenu,
+	.current.menu-top {
+		> a,
+		> a:hover,
+		> a:focus {
+			background-color: $buttons-primary-bg-white !important;
+		}
+
+		.wp-menu-name,
+		.wp-menu-image::before {
+			color: $buttons-primary-text-white !important;
+		}
+
+		div.wp-menu-image::before {
+			opacity: 1 !important;
+		}
+
+		&::after {
+			border-right-color: transparent !important;
+		}
+	}
+
+	.wp-submenu {
+		background: color.adjust($general-bg-dark, $alpha: -0.04) !important;
+
+		a:hover,
+		a:focus,
+		&.opensub a {
+			color: $text-link-hover-dark !important;
+		}
+	}
+}

@@ -1,0 +1,56 @@
+@use "sass:meta";
+@use "helpers/init" as *;
+
+.editor-styles-wrapper {
+	@include meta.load-css("style");
+
+	.block-sticky-media-content-split {
+		display: block;
+
+		.block-content-media-split {
+			.wp-block-acf-content {
+				order: 2;
+			}
+
+			.wp-block-acf-media {
+				order: 1;
+			}
+		}
+
+		&.alignright {
+			.block-content-media-split {
+				.wp-block-acf-media {
+					order: 2;
+				}
+
+				.wp-block-acf-content {
+					order: 1;
+				}
+			}
+		}
+
+		.block-content-media-split {
+			padding-block: $spacing-xl;
+
+			.container {
+				gap: 0;
+				min-height: unset;
+			}
+
+			.block-media {
+				visibility: visible;
+				pointer-events: all;
+			}
+
+			.block-content {
+				padding-left: inherit;
+			}
+		}
+
+		.component-media {
+			width: unset;
+			min-height: unset;
+			padding-inline: 0;
+		}
+	}
+}

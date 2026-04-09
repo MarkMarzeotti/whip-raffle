@@ -1,0 +1,26 @@
+# Compiled assets
+node_modules/
+/vendor/
+dist
+tsconfig.tsbuildinfo
+css-variables.json
+
+# OS Files
+.DS_Store
+
+# environment specific files
+.env
+.cursor/mcp.json
+.mcp.json
+.claude/settings.local.json
+
+# log files
+*.log
+
+# generated files
+/src/css/iconfont/
+/src/css/helpers/_icon-variables.scss
+.playwright-mcp/
+
+# yarn generated lock file
+yarn.lock

@@ -1,0 +1,42 @@
+@use "helpers/init" as *;
+
+.block-content-media-split {
+	$self: ".block-content-media-split";
+
+	> .container {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: $gutter;
+
+		@include media-breakpoint-up(md) {
+			grid-template-columns: repeat(2, 1fr);
+			align-items: center;
+		}
+
+		> .block-content {
+			@include media-breakpoint-down(md) {
+				order: 2;
+			}
+		}
+
+		> .block-media {
+			min-width: 0;
+		}
+	}
+
+	&.is-vertically-aligned-top {
+		> .container {
+			@include media-breakpoint-up(md) {
+				align-items: start;
+			}
+		}
+	}
+
+	&.is-vertically-aligned-bottom {
+		> .container {
+			@include media-breakpoint-up(md) {
+				align-items: end;
+			}
+		}
+	}
+}

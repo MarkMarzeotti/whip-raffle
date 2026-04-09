@@ -1,0 +1,38 @@
+{
+	"title": "CTA Card (Link)",
+	"name": "cta-card-link",
+	"description": "",
+	"icon": "align-wide",
+	"category": "media",
+	"apiVersion": 2,
+	"keywords": [],
+	"parent": [
+		"acf/cta-cards"
+	],
+	"acf": {
+		"mode": "preview",
+		"renderTemplate": "../block.php",
+		"postTypes": []
+	},
+	"supports": {
+		"align": false,
+		"alignContent": false,
+		"alignText": false,
+		"multiple": true,
+		"theme": false,
+		"spacing": {
+			"padding": [
+				"top",
+				"bottom"
+			]
+		}
+	},
+	"attributes": {},
+	"example": {
+		"attributes": {
+			"data": {}
+		}
+	},
+	"editorStyle": "file:./css/editor.css",
+	"style": "file:./css/style.css"
+}

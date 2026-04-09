@@ -1,0 +1,20 @@
+{
+	"mcpServers": {
+		"playwright": {
+			"command": "npx",
+			"args": ["-y", "@playwright/mcp@latest"]
+		},
+		"impulse-abilities": {
+			"command": "npx",
+			"args": ["-y", "@automattic/mcp-wordpress-remote"],
+			"env": {
+				"NODE_TLS_REJECT_UNAUTHORIZED": "0",
+				"WP_API_URL": "https://{LOCAL_URL_WITH_TRUSTED_CERT}/wp-json/impulse-abilities/mcp",
+				"WP_API_USERNAME": "{WP_USERNAME}",
+				"WP_API_PASSWORD": "{WP_APPLICATION_PASSWORD}",
+				"LOG_FILE": "{ABS_PATH_TO_LOG_FILE}",
+				"OAUTH_ENABLED": "false"
+			}
+		}
+	}
+}

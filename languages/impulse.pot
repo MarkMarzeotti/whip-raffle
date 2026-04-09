@@ -1,0 +1,688 @@
+# Copyright (C) 2025 Digital Impulse
+# This file is distributed under the same license as the Impulse theme.
+msgid ""
+msgstr ""
+"Project-Id-Version: Impulse 2.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/wp-theme-impulse\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2025-09-16T22:02:34+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: impulse\n"
+
+#. Theme Name of the theme
+#: style.css
+msgid "Impulse"
+msgstr ""
+
+#. Theme URI of the theme
+#. Author URI of the theme
+#: style.css
+msgid "http://digitalimpulse.com"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "Digital Impulse's WordPress platform."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "Digital Impulse"
+msgstr ""
+
+#: acf-blocks/image-slider/block.php:46
+msgid "Image Slider"
+msgstr ""
+
+#: acf-blocks/post-filters-archive/block.php:49
+msgid "Post Filters Archive"
+msgstr ""
+
+#: acf-blocks/search-bar/block.php:22
+#: acf-blocks/search-bar/block.php:23
+#: header.php:70
+#: search.php:20
+msgid "Search"
+msgstr ""
+
+#: acf-blocks/search-bar/block.php:23
+msgid "Enter search terms..."
+msgstr ""
+
+#: acf-blocks/search-bar/block.php:24
+msgid "Submit search"
+msgstr ""
+
+#. translators: %s is the name of the author.
+#: author.php:17
+#, php-format
+msgid "Explore posts by %s"
+msgstr ""
+
+#: author.php:41
+msgid "Author"
+msgstr ""
+
+#: author.php:64
+msgid "Recent Posts"
+msgstr ""
+
+#. translators: Screen reader text for inline video play button.
+#: components/media/partial.php:59
+#: components/media/partial.php:111
+#: components/video-control/partial.php:17
+msgid "Play Video"
+msgstr ""
+
+#. translators: Title shown in WordPress editor for media component placeholder.
+#: components/media/partial.php:78
+msgid "Media"
+msgstr ""
+
+#. translators: Default title for password protected content form.
+#: components/password-form/partial.php:11
+msgid "Password Protected"
+msgstr ""
+
+#. translators: Default subtitle text explaining password requirement for protected content.
+#: components/password-form/partial.php:13
+msgid "This content is password protected. To view it please enter your password below:"
+msgstr ""
+
+#: components/password-form/partial.php:33
+msgid "Password"
+msgstr ""
+
+#: components/password-form/partial.php:35
+msgctxt "post password form"
+msgid "Enter"
+msgstr ""
+
+#. translators: Error message shown when incorrect password is entered.
+#: components/password-form/partial.php:40
+msgid "The password you entered is incorrect. Please try again."
+msgstr ""
+
+#: components/slider-pagination/partial.php:21
+msgid "Previous slide"
+msgstr ""
+
+#: components/slider-pagination/partial.php:22
+msgid "Next slide"
+msgstr ""
+
+#: components/social-share/partial.php:36
+msgid "Facebook"
+msgstr ""
+
+#. translators: Social media platform "X".
+#: components/social-share/partial.php:42
+msgid "X"
+msgstr ""
+
+#: components/social-share/partial.php:47
+msgid "LinkedIn"
+msgstr ""
+
+#: components/social-share/partial.php:50
+msgid "Email"
+msgstr ""
+
+#. translators: Aria label for button to close video lightbox modal.
+#: components/video-lightbox/partial.php:30
+msgid "Close modal"
+msgstr ""
+
+#: footer.php:31
+msgid "Return to homepage"
+msgstr ""
+
+#. translators: Button text to return from submenu to main navigation menu.
+#: header.php:56
+msgid "Back to Main Menu"
+msgstr ""
+
+#: header.php:59
+msgid "Home"
+msgstr ""
+
+#: header.php:72
+#: header.php:73
+#: header.php:82
+msgid "Menu"
+msgstr ""
+
+#: includes/block-editor.php:90
+msgid "Layout"
+msgstr ""
+
+#. translators: %s: Singular post type name (e.g., "Post").
+#: includes/post-types.php:31
+#, php-format
+msgid "%s post type"
+msgstr ""
+
+#. translators: %s: Singular post type name (e.g., "Post").
+#: includes/post-types.php:38
+#, php-format
+msgid "%s Archives"
+msgstr ""
+
+#. translators: %s: Singular post type name (e.g., "Post").
+#: includes/post-types.php:40
+#, php-format
+msgid "%s Attributes"
+msgstr ""
+
+#. translators: %s: Singular post type name (e.g., "Post").
+#: includes/post-types.php:42
+#: includes/taxonomies.php:35
+#, php-format
+msgid "Parent %s:"
+msgstr ""
+
+#. translators: %s: Plural post type name (e.g., "Posts").
+#: includes/post-types.php:44
+#: includes/taxonomies.php:29
+#, php-format
+msgid "All %s"
+msgstr ""
+
+#. translators: %s: Singular post type name (e.g., "Post").
+#: includes/post-types.php:46
+#: includes/taxonomies.php:41
+#, php-format
+msgid "Add New %s"
+msgstr ""
+
+#: includes/post-types.php:47
+msgid "Add New"
+msgstr ""
+
+#. translators: %s: Singular post type name (e.g., "Post").
+#: includes/post-types.php:49
+#, php-format
+msgid "New %s"
+msgstr ""
+
+#. translators: %s: Singular post type name (e.g., "Post").
+#: includes/post-types.php:51
+#: includes/taxonomies.php:37
+#, php-format
+msgid "Edit %s"
+msgstr ""
+
+#. translators: %s: Singular post type name (e.g., "Post").
+#: includes/post-types.php:53
+#: includes/taxonomies.php:39
+#, php-format
+msgid "Update %s"
+msgstr ""
+
+#. translators: %s: Singular post type name (e.g., "Post").
+#: includes/post-types.php:55
+#: includes/post-types.php:57
+#: includes/taxonomies.php:31
+#, php-format
+msgid "View %s"
+msgstr ""
+
+#. translators: %s: Singular post type name (e.g., "Post").
+#: includes/post-types.php:59
+#: includes/taxonomies.php:27
+#, php-format
+msgid "Search %s"
+msgstr ""
+
+#: includes/post-types.php:60
+msgid "Not found"
+msgstr ""
+
+#: includes/post-types.php:61
+msgid "Not found in Trash"
+msgstr ""
+
+#: includes/post-types.php:62
+msgid "Featured Image"
+msgstr ""
+
+#: includes/post-types.php:63
+msgid "Set featured image"
+msgstr ""
+
+#: includes/post-types.php:64
+msgid "Remove featured image"
+msgstr ""
+
+#: includes/post-types.php:65
+msgid "Use as featured image"
+msgstr ""
+
+#. translators: %s: Lowercase singular post type name (e.g., "post").
+#: includes/post-types.php:67
+#, php-format
+msgid "Insert into %s"
+msgstr ""
+
+#. translators: %s: Lowercase singular post type name (e.g., "post").
+#: includes/post-types.php:69
+#, php-format
+msgid "Uploaded to this %s"
+msgstr ""
+
+#. translators: %s: Plural post type name (e.g., "Posts").
+#: includes/post-types.php:71
+#, php-format
+msgid "%s list"
+msgstr ""
+
+#. translators: %s: Plural post type name (e.g., "Posts").
+#: includes/post-types.php:73
+#, php-format
+msgid "%s list navigation"
+msgstr ""
+
+#. translators: %s: Lowercase plural post type name (e.g., "posts").
+#: includes/post-types.php:75
+#, php-format
+msgid "Filter %s list"
+msgstr ""
+
+#: includes/post-types.php:142
+msgid "Mega Menu Item"
+msgstr ""
+
+#: includes/post-types.php:143
+msgid "Mega Menu"
+msgstr ""
+
+#: includes/setup.php:32
+msgid "Header Nav Menu"
+msgstr ""
+
+#: includes/setup.php:33
+msgid "Header Utility Menu"
+msgstr ""
+
+#: includes/setup.php:34
+msgid "Footer Nav Menu 1"
+msgstr ""
+
+#: includes/setup.php:35
+msgid "Footer Nav Menu 2"
+msgstr ""
+
+#: includes/setup.php:36
+msgid "Footer Nav Menu 3"
+msgstr ""
+
+#: includes/setup.php:37
+msgid "Footer Utility Menu"
+msgstr ""
+
+#: includes/setup.php:56
+#: includes/setup.php:57
+msgid "Site Settings"
+msgstr ""
+
+#: includes/setup.php:93
+msgid "Global Patterns"
+msgstr ""
+
+#: includes/setup.php:190
+#: includes/setup.php:191
+msgid "Homepage"
+msgstr ""
+
+#. translators: %s: Singular taxonomy name (e.g., "Category").
+#: includes/taxonomies.php:33
+#, php-format
+msgid "Parent %s"
+msgstr ""
+
+#. translators: %s: Singular taxonomy name (e.g., "Category").
+#: includes/taxonomies.php:43
+#, php-format
+msgid "New %s Name"
+msgstr ""
+
+#. translators: %s: Plural taxonomy name (e.g., "Categories").
+#: includes/taxonomies.php:45
+#, php-format
+msgid "No %s Found"
+msgstr ""
+
+#. translators: %s: Plural taxonomy name (e.g., "Categories").
+#: includes/taxonomies.php:47
+#, php-format
+msgid "Back to %s"
+msgstr ""
+
+#: acf-blocks/breadcrumbs/dist/block.json
+#: acf-blocks/breadcrumbs/src/block.json
+msgctxt "block title"
+msgid "Breadcrumbs"
+msgstr ""
+
+#: acf-blocks/buttons/dist/block.json
+#: acf-blocks/buttons/src/block.json
+msgctxt "block title"
+msgid "Buttons"
+msgstr ""
+
+#: acf-blocks/content-404/dist/block.json
+#: acf-blocks/content-404/src/block.json
+msgctxt "block title"
+msgid "404 Content"
+msgstr ""
+
+#: acf-blocks/content-card/dist/block.json
+#: acf-blocks/content-card/src/block.json
+msgctxt "block title"
+msgid "Content Card"
+msgstr ""
+
+#: acf-blocks/content-cards/dist/block.json
+#: acf-blocks/content-cards/src/block.json
+msgctxt "block title"
+msgid "Content Cards"
+msgstr ""
+
+#: acf-blocks/content-cards/dist/block.json
+#: acf-blocks/content-cards/src/block.json
+#: acf-blocks/form-cta/dist/block.json
+#: acf-blocks/form-cta/src/block.json
+msgctxt "block style label"
+msgid "2 Columns"
+msgstr ""
+
+#: acf-blocks/content-cards/dist/block.json
+#: acf-blocks/content-cards/src/block.json
+msgctxt "block style label"
+msgid "3 Columns"
+msgstr ""
+
+#: acf-blocks/content-cards/dist/block.json
+#: acf-blocks/content-cards/src/block.json
+msgctxt "block style label"
+msgid "4 Columns"
+msgstr ""
+
+#: acf-blocks/content-media-split/dist/block.json
+#: acf-blocks/content-media-split/src/block.json
+msgctxt "block title"
+msgid "Content & Media Split"
+msgstr ""
+
+#: acf-blocks/content-split/dist/block.json
+#: acf-blocks/content-split/src/block.json
+msgctxt "block title"
+msgid "Content Split"
+msgstr ""
+
+#: acf-blocks/content-split/dist/block.json
+#: acf-blocks/content-split/src/block.json
+msgctxt "block style label"
+msgid "Center"
+msgstr ""
+
+#: acf-blocks/content-split/dist/block.json
+#: acf-blocks/content-split/src/block.json
+msgctxt "block style label"
+msgid "Narrow Left"
+msgstr ""
+
+#: acf-blocks/content-split/dist/block.json
+#: acf-blocks/content-split/src/block.json
+msgctxt "block style label"
+msgid "Narrow Right"
+msgstr ""
+
+#: acf-blocks/content/dist/block.json
+#: acf-blocks/content/src/block.json
+msgctxt "block title"
+msgid "Content"
+msgstr ""
+
+#: acf-blocks/cta-box/dist/block.json
+#: acf-blocks/cta-box/src/block.json
+msgctxt "block title"
+msgid "CTA Box"
+msgstr ""
+
+#: acf-blocks/form-cta/dist/block.json
+#: acf-blocks/form-cta/src/block.json
+msgctxt "block title"
+msgid "Form CTA"
+msgstr ""
+
+#: acf-blocks/form-cta/dist/block.json
+#: acf-blocks/form-cta/src/block.json
+msgctxt "block style label"
+msgid "1 Column"
+msgstr ""
+
+#: acf-blocks/full-screen-image/dist/block.json
+#: acf-blocks/full-screen-image/src/block.json
+msgctxt "block title"
+msgid "Full Screen Image"
+msgstr ""
+
+#: acf-blocks/hero/dist/block.json
+#: acf-blocks/hero/src/block.json
+msgctxt "block title"
+msgid "Hero"
+msgstr ""
+
+#: acf-blocks/hubspot-form/dist/block.json
+#: acf-blocks/hubspot-form/src/block.json
+msgctxt "block title"
+msgid "Hubspot Form"
+msgstr ""
+
+#: acf-blocks/image-slider/dist/block.json
+#: acf-blocks/image-slider/src/block.json
+msgctxt "block title"
+msgid "Image Slider"
+msgstr ""
+
+#: acf-blocks/intro-copy/dist/block.json
+#: acf-blocks/intro-copy/src/block.json
+msgctxt "block title"
+msgid "Intro Copy"
+msgstr ""
+
+#: acf-blocks/intro-copy/dist/block.json
+#: acf-blocks/intro-copy/src/block.json
+msgctxt "block style label"
+msgid "Default"
+msgstr ""
+
+#: acf-blocks/intro-copy/dist/block.json
+#: acf-blocks/intro-copy/src/block.json
+msgctxt "block style label"
+msgid "Reduced Gap"
+msgstr ""
+
+#: acf-blocks/logo-slider/dist/block.json
+#: acf-blocks/logo-slider/src/block.json
+msgctxt "block title"
+msgid "Logo Slider"
+msgstr ""
+
+#: acf-blocks/media/dist/block.json
+#: acf-blocks/media/src/block.json
+msgctxt "block title"
+msgid "Media"
+msgstr ""
+
+#: acf-blocks/narrow-cta/dist/block.json
+#: acf-blocks/narrow-cta/src/block.json
+msgctxt "block title"
+msgid "Narrow CTA"
+msgstr ""
+
+#: acf-blocks/post-filters-archive/dist/block.json
+#: acf-blocks/post-filters-archive/src/block.json
+msgctxt "block title"
+msgid "Post Filters Archive"
+msgstr ""
+
+#: acf-blocks/post-slider/dist/block.json
+#: acf-blocks/post-slider/src/block.json
+msgctxt "block title"
+msgid "Post Slider"
+msgstr ""
+
+#: acf-blocks/quote-author/dist/block.json
+#: acf-blocks/quote-author/src/block.json
+msgctxt "block title"
+msgid "Quote & Author"
+msgstr ""
+
+#: acf-blocks/search-bar/dist/block.json
+#: acf-blocks/search-bar/src/block.json
+msgctxt "block title"
+msgid "Search Bar"
+msgstr ""
+
+#: acf-blocks/sticky-media-content-split/dist/block.json
+#: acf-blocks/sticky-media-content-split/src/block.json
+msgctxt "block title"
+msgid "Sticky Media Content Split"
+msgstr ""
+
+#: acf-blocks/supertext/dist/block.json
+#: acf-blocks/supertext/src/block.json
+msgctxt "block title"
+msgid "Supertext"
+msgstr ""
+
+#: acf-blocks/tab/dist/block.json
+#: acf-blocks/tab/src/block.json
+msgctxt "block title"
+msgid "Tab"
+msgstr ""
+
+#: acf-blocks/tabs/dist/block.json
+#: acf-blocks/tabs/src/block.json
+msgctxt "block title"
+msgid "Tabs"
+msgstr ""
+
+#: acf-blocks/tabs/dist/block.json
+#: acf-blocks/tabs/src/block.json
+msgctxt "block keyword"
+msgid "accordion"
+msgstr ""
+
+#: acf-blocks/testimonial-slider/dist/block.json
+#: acf-blocks/testimonial-slider/src/block.json
+msgctxt "block title"
+msgid "Testimonial Slider"
+msgstr ""
+
+#: tasks/templates/acf-block/src/block.json
+msgctxt "block title"
+msgid "<%= title %>"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "t1"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "t2"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "t3"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "t4"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "t5"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "t6"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "supertext"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "supertext large"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "body extra-small"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "body small"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "body"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "body medium"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Default"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Medium"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "X-Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "2X-Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "3X-Large"
+msgstr ""

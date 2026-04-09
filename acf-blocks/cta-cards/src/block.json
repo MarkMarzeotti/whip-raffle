@@ -1,0 +1,40 @@
+{
+	"title": "CTA Cards",
+	"name": "cta-cards",
+	"description": "",
+	"icon": "screenoptions",
+	"category": "media",
+	"apiVersion": 2,
+	"keywords": [],
+	"acf": {
+		"mode": "preview",
+		"renderTemplate": "../block.php",
+		"postTypes": ["page"]
+	},
+	"supports": {
+		"align": false,
+		"anchor": true,
+		"alignContent": false,
+		"alignText": false,
+		"multiple": true,
+		"theme": false,
+		"spacing": {
+			"padding": [
+				"top",
+				"bottom"
+			]
+		}
+	},
+	"attributes": {},
+	"styles": [
+		{ "name": "two-columns", "label": "2 Columns", "isDefault": true },
+		{ "name": "three-columns", "label": "3 Columns" }
+	],
+	"example": {
+		"attributes": {
+			"data": {}
+		}
+	},
+	"editorStyle": "file:./css/editor.css",
+	"style": "file:./css/style.css"
+}

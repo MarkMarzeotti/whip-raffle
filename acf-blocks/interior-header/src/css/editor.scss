@@ -1,0 +1,27 @@
+@use "sass:meta";
+@use "helpers/init" as *;
+@use "sass:map";
+
+.editor-styles-wrapper {
+	@include meta.load-css("style");
+
+	.block-interior-header {
+		padding-block: 0 !important;
+
+		&__content-container {
+			padding: 0 0 0 $spacing-page-margins !important;
+
+			@container (width <= #{map.get($grid-breakpoints, "lg")}) {
+				padding: 0 0 0 r(20) !important;
+			}
+		}
+
+		&__content {
+			width: 100% !important;
+		}
+
+		.component-media {
+			position: static;
+		}
+	}
+}

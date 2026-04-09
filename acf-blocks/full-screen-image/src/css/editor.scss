@@ -1,0 +1,19 @@
+@use "sass:meta";
+@use "helpers/init" as *;
+
+.editor-styles-wrapper {
+	@include meta.load-css("style");
+
+	.block-full-screen-image {
+		.block-buttons {
+			justify-content: center;
+		}
+
+		&.alignleft,
+		&.alignright {
+			.block-buttons {
+				justify-content: flex-start;
+			}
+		}
+	}
+}

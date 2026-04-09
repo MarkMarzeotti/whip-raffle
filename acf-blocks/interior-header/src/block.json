@@ -1,0 +1,41 @@
+{
+	"title": "Interior Header",
+	"name": "interior-header",
+	"description": "",
+	"icon": "superhero-alt",
+	"category": "media, hero, header",
+	"apiVersion": 2,
+	"keywords": [],
+	"acf": {
+		"mode": "preview",
+		"renderTemplate": "../block.php",
+		"postTypes": ["page"]
+	},
+	"supports": {
+		"align": false,
+		"anchor": true,
+		"alignContent": false,
+		"alignText": false,
+		"theme": true,
+		"multiple": true,
+		"spacing": {
+			"padding": [
+				"top",
+				"bottom"
+			]
+		}
+	},
+	"attributes": {
+        "theme": {
+            "type": "string",
+            "default": "light"
+        }
+	},
+	"example": {
+		"attributes": {
+			"data": {}
+		}
+	},
+	"editorStyle": "file:./css/editor.css",
+	"style": "file:./css/style.css"
+}

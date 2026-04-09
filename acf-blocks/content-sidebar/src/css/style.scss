@@ -1,0 +1,55 @@
+@use "helpers/init" as *;
+
+.block-content-sidebar {
+	$self: &;
+
+	&--sticky-sidebar {
+		#{$self}__wrapper {
+			.block-sidebar {
+				position: sticky;
+				top: $spacing-sticky-top;
+			}
+		}
+	}
+
+	&__wrapper {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: $spacing-column-gap;
+
+		@include media-breakpoint-up(lg) {
+			justify-content: space-between;
+			align-items: flex-start;
+		}
+
+		.block-supertext {
+			width: 100%;
+		}
+
+		.block-content {
+			width: 100%;
+
+			@include media-breakpoint-up(lg) {
+				width: cols(8);
+			}
+
+			@include media-breakpoint-up(xl) {
+				width: cols(7);
+			}
+		}
+
+		.block-sidebar {
+			width: 100%;
+			margin-top: $spacing-row-gap;
+			padding: $spacing-md;
+			border: 1px solid var(--general-line);
+			border-radius: $border-radius-lg;
+			background: var(--general-box-bg);
+
+			@include media-breakpoint-up(lg) {
+				width: cols(4);
+				margin-top: 0;
+			}
+		}
+	}
+}

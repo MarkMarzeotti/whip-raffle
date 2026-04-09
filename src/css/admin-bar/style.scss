@@ -1,0 +1,72 @@
+@use "helpers/variables" as *;
+@use "sass:color";
+
+#wpadminbar {
+	background-color: $general-bg-dark !important;
+
+	.ab-item,
+	.ab-label {
+		color: $text-link-dark !important;
+	}
+
+	.quicklinks {
+		.menupop:not(#wp-admin-bar-site-name) .ab-item,
+		.ab-sub-wrapper .ab-item {
+			&:hover,
+			&:focus {
+				color: $text-link-hover-dark !important;
+			}
+		}
+	}
+
+	&:not(.mobile) {
+		li {
+			> .ab-item {
+				&::before {
+					color: $buttons-primary-icon-white !important;
+					opacity: 0.8 !important;
+				}
+			}
+
+			.ab-item.svg {
+				opacity: 0.8 !important;
+				filter: brightness(0) invert(1) !important;
+			}
+
+			.ab-icon {
+				color: $buttons-primary-icon-white !important;
+				opacity: 0.8 !important;
+
+				&::before {
+					color: $buttons-primary-icon-white !important;
+					filter: brightness(0) invert(1) !important;
+				}
+			}
+
+			&:hover,
+			&:focus,
+			&.hover {
+				> .ab-item {
+					background: color.adjust($general-bg-dark, $alpha: -0.04) !important;
+
+					&::before {
+						opacity: 1 !important;
+					}
+				}
+
+				.ab-item.svg {
+					opacity: 1 !important;
+				}
+
+				.ab-icon {
+					opacity: 1 !important;
+				}
+			}
+		}
+	}
+
+	.ab-sub-wrapper,
+	.ab-sub-secondary {
+		background: color.adjust($general-bg-dark, $alpha: -0.04) !important;
+	}
+}

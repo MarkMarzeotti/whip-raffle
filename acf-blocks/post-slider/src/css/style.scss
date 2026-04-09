@@ -1,0 +1,15 @@
+@use "helpers/init" as *;
+
+.block-post-slider {
+	overflow-x: clip;
+}
+
+.post-slider {
+	&__slide {
+		height: auto;
+	}
+
+	.slider-pagination {
+		margin-top: $spacing-md;
+	}
+}

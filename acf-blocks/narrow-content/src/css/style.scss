@@ -1,0 +1,14 @@
+@use "helpers/init" as *;
+
+.block-narrow-content {
+	padding-block: $spacing-3xl;
+
+	&__inner {
+		max-width: cols-max(8);
+		margin-inline: auto;
+	}
+
+	h1 {
+		margin-bottom: $spacing-xl;
+	}
+}

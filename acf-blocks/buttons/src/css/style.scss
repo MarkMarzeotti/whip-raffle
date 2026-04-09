@@ -1,0 +1,18 @@
+@use "helpers/init" as *;
+
+.block-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	row-gap: $spacing-xs;
+	align-items: center;
+	margin-bottom: $spacing-margin-bottom-buttons;
+	column-gap: $spacing-sm;
+
+	&.alignright {
+		justify-content: flex-end;
+	}
+
+	&.aligncenter {
+		justify-content: center;
+	}
+}

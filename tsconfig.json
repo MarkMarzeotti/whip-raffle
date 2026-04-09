@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "es6",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "module": "esnext",
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+	"jsx": "react-jsx",
+    "incremental": true,
+	"allowSyntheticDefaultImports": true,
+	"baseUrl": "./",
+	"paths": {
+		"@globals/*": ["src/js/globals/*"]
+	}
+  },
+  "include": ["src", "acf-blocks", "components"],
+  "exclude": ["node_modules", "tasks", "dist"],
+}

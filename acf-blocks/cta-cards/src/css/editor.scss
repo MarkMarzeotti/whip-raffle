@@ -1,0 +1,24 @@
+@use "sass:meta";
+@use "helpers/init" as *;
+
+.editor-styles-wrapper {
+	@include meta.load-css("style");
+
+	.block-cta-cards {
+		&.is-style-three-columns {
+			.block-cta-cards__container > .acf-innerblocks-container {
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+			}
+		}
+
+		&__container {
+			display: block;
+
+			& > .acf-innerblocks-container {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: $spacing-2xs;
+			}
+		}
+	}
+}

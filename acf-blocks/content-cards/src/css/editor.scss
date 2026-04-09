@@ -1,0 +1,40 @@
+@use "sass:meta";
+@use "helpers/init" as *;
+
+.editor-styles-wrapper {
+	@include meta.load-css("style");
+
+	.block-content-cards {
+		$self: &;
+
+		&__wrapper {
+			display: block;
+
+			> .acf-innerblocks-container {
+				display: grid;
+				grid-template-columns: repeat(12, minmax(0, 1fr));
+				gap: $spacing-column-gap;
+			}
+		}
+
+		.wp-block-acf-content-card {
+			grid-column: span 6;
+		}
+
+		&.is-style-three-columns {
+			.wp-block-acf-content-card {
+				grid-column: span 4;
+			}
+		}
+
+		&.is-style-four-columns {
+			.wp-block-acf-content-card {
+				grid-column: span 3;
+			}
+		}
+
+		.wp-block-acf-buttons {
+			grid-column: span 12;
+		}
+	}
+}

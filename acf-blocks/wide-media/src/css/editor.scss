@@ -1,0 +1,16 @@
+@use "sass:meta";
+@use "helpers/init" as *;
+
+.editor-styles-wrapper {
+	@include meta.load-css("style");
+
+	.block-wide-media {
+		&__wrapper {
+			.component-media {
+				.edit-acf-block {
+					height: 100%;
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,17 @@
+@use "sass:meta";
+@use "helpers/init" as *;
+
+.editor-styles-wrapper {
+	@include meta.load-css("style");
+
+	.block-cta-card-link {
+		padding: $spacing-2xl $spacing-lg $spacing-lg !important;
+
+		&__inner-blocks {
+			.wp-block-heading,
+			.wp-block-paragraph {
+				padding-inline: 0 !important;
+			}
+		}
+	}
+}

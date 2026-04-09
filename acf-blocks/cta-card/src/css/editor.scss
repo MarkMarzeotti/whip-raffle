@@ -1,0 +1,18 @@
+@use "sass:meta";
+@use "helpers/init" as *;
+
+.editor-styles-wrapper {
+	@include meta.load-css("style");
+
+	.block-cta-card {
+		padding: $spacing-2xl $spacing-lg $spacing-lg !important;
+
+		&__content {
+			.wp-block-heading,
+			.wp-block-paragraph {
+				padding-inline: 0 !important;
+			}
+		}
+	}
+
+}

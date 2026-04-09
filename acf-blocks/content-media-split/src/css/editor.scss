@@ -1,0 +1,52 @@
+@use "sass:meta";
+@use "helpers/init" as *;
+
+.editor-styles-wrapper {
+	@include meta.load-css("style");
+
+	.block-content-media-split {
+		$self: ".block-content-media-split";
+
+		.edit-acf-block {
+			height: 100%;
+		}
+
+		&.is-vertically-aligned-center {
+			> .container > .acf-innerblocks-container {
+				align-items: center;
+			}
+		}
+
+		&.is-vertically-aligned-bottom {
+			> .container > .acf-innerblocks-container {
+				align-items: flex-end;
+			}
+		}
+
+		> .container {
+			display: block;
+
+			> .acf-innerblocks-container {
+				display: flex;
+				gap: $spacing-column-gap;
+				width: 100%;
+
+				#{$self}.is-vertically-aligned-center & {
+					align-items: center;
+				}
+				#{$self}.is-vertically-aligned-bottom & {
+					align-items: flex-end;
+				}
+
+
+				.wp-block-acf-content {
+					flex: 50%;
+				}
+
+				.wp-block-acf-media {
+					flex: 50%;
+				}
+			}
+		}
+	}
+}

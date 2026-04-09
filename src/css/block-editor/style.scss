@@ -1,0 +1,226 @@
+@use "helpers/init" as *;
+@use "main/globals/themes";
+@use "sass:meta";
+@use "sass:map";
+
+.editor-styles-wrapper {
+	@include meta.load-css("main/style");
+	@include wp-spacing(true);
+
+	&::after {
+		background-color: #efefef;
+	}
+
+	.wp-block-post-content {
+		> .acf-block-component {
+			container-type: inline-size;
+			container-name: block-container;
+
+			.acf-block-component {
+				container-type: unset;
+				container-name: unset;
+			}
+		}
+	}
+
+	@container block-container (width < #{map.get($grid-breakpoints, "lg")}) {
+		.container {
+			padding-inline: r(20);
+		}
+	}
+
+	.acf-block-component {
+		padding-top: 0 !important;
+		padding-bottom: 0 !important;
+
+		> * {
+			width: 100% !important;
+		}
+	}
+
+	// Theme padding collapse.
+	.wp-block {
+		@each $theme in $themes {
+			// Get the slug from each theme map.
+			$slug: map.get($theme, "slug");
+			$exceptions: "[data-preserve-padding]";
+
+			@if $slug == "white" {
+				&:has(> [data-theme="default"]:not(#{$exceptions})) + .wp-block:has(> [data-theme="default"]:not(#{$exceptions})) > [data-theme],
+				&:has(> [data-theme="default"]:not(#{$exceptions})) + .wp-block:has(> [data-theme="white"]:not(#{$exceptions})) > [data-theme],
+				&:has(> [data-theme="white"]:not(#{$exceptions})) + .wp-block:has(> [data-theme="default"]:not(#{$exceptions})) > [data-theme],
+				&:has(> [data-theme="white"]:not(#{$exceptions})) + .wp-block:has(> [data-theme="white"]:not(#{$exceptions})) > [data-theme] {
+					padding-top: 0 !important;
+				}
+			} @else {
+				// stylelint-disable-next-line max-line-length
+				&:has(> [data-theme="#{$slug}"]:not(#{$exceptions})) + .wp-block-post-content:has(> [data-theme="#{$slug}"]:not(#{$exceptions})) > [data-theme] {
+					padding-top: 0 !important;
+				}
+			}
+
+			$exceptions: "[data-preserve-padding]";
+		}
+	}
+
+	.wp-block-table {
+		overflow: visible;
+	}
+
+}
+
+// .block-editor-inserter__panel-content,
+// .edit-post-visual-editor {
+// 	.wp-block {
+// 		max-width: 1100px !important;
+
+// 		body.single-post & {
+// 			max-width: 705px;
+// 		}
+// 	}
+// }
+.alignleft,
+.alignright {
+	float: none !important;
+	margin: 0 !important;
+}
+
+// .editor-styles-wrapper {
+// 	@include meta.load-css("main/style");
+.wp-block-post-title {
+	padding-inline: $spacing-page-margins;
+
+	@container (width <= #{map.get($grid-breakpoints, "lg")}) {
+		padding-inline: r(20);
+	}
+}
+
+.cms {
+	> :first-child {
+		margin-top: 0 !important;
+	}
+
+	> .acf-innerblocks-container {
+		> :first-child {
+			margin-top: 0 !important;
+		}
+
+		> :last-child {
+			margin-bottom: 0 !important;
+		}
+	}
+
+	> :not(.block-list-appender):last-of-type {
+		margin-bottom: 0 !important;
+	}
+}
+
+// Remove text-transform when editing text.
+[contenteditable="true"]:focus {
+	text-transform: none !important;
+}
+
+// Hide bulk actions dropdown in sidebar.
+.components-panel {
+	.acf-hl > li.acf-fr {
+		display: none;
+	}
+}
+
+// Hide font size hint. We aren't using it for a size.
+.components-font-size-picker__select {
+	.components-custom-select-control {
+		&__item-hint {
+			display: none;
+		}
+	}
+}
+
+.components-placeholder.components-placeholder {
+	box-shadow: none;
+}
+
+.module-pattern-sidebar {
+	max-height: 198px;
+	overflow-y: auto;
+
+	.components-base-control {
+		display: block;
+		margin-bottom: 4px;
+		overflow: hidden;
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+	}
+}
+
+.imp-theme-selector {
+	display: flex;
+	gap: r(4);
+	align-items: center;
+
+	&__swatch {
+		display: inline-block;
+		width: r(24);
+		height: r(24);
+		border-radius: 50%;
+		box-shadow: inset 0 0 2px rgba(#000, 0.5);
+	}
+}
+
+// ul.wp-block-list,
+// ol.wp-block-list {
+// 	margin-left: r(20) !important;
+
+// 	&.is-style-check {
+// 		margin: $spacing-sm 0 $spacing-sm r(30) !important;
+// 	}
+// }
+
+// .wp-block-list-item {
+// 	padding: 0 !important;
+// }
+
+// .acf-innerblocks-container.hide-appender {
+// 	> .block-list-appender {
+// 		display: none !important;
+// 	}
+// }
+
+// Block restriction highlighting styles
+.block-restriction-invalid {
+	position: relative;
+	outline: 2px solid #dc3232 !important;
+	outline-offset: -2px !important;
+
+	&::before {
+		content: "This block is not allowed at the top level for this post type. Try using a pattern instead.";
+		position: absolute;
+		top: -30px;
+		right: 0;
+		z-index: 1000;
+		padding: 4px 8px;
+		color: #fff;
+		font-weight: 500;
+		font-size: 12px;
+		white-space: nowrap;
+		border-radius: 3px;
+		background: #dc3232;
+		pointer-events: none;
+	}
+
+	&::after {
+		content: "";
+		position: absolute;
+		top: -2px;
+		left: 8px;
+		z-index: 1000;
+		width: 0;
+		height: 0;
+		border-top: 4px solid #dc3232;
+		border-right: 4px solid transparent;
+		border-left: 4px solid transparent;
+		pointer-events: none;
+	}
+}

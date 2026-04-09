@@ -1,0 +1,13 @@
+@use "sass:meta";
+@use "helpers/init" as *;
+
+.editor-styles-wrapper {
+	@include meta.load-css("style");
+
+	.post-slider {
+		&__slide {
+			width: 35%;
+			margin-right: $spacing-3xs;
+		}
+	}
+}

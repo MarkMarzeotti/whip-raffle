@@ -1,0 +1,99 @@
+@use "helpers/init" as *;
+
+@property --overlay-start-color {
+	syntax: "<color>";
+	inherits: false;
+	initial-value: rgba(0, 0, 0, 0);
+}
+
+.block-cta-card-link {
+	$self: &;
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	width: 100%;
+	min-height: $attributes-containers-cta-min-height;
+	padding: $spacing-2xl $spacing-lg $spacing-lg;
+	text-decoration: none;
+	border-radius: $border-radius-lg;
+	overflow: hidden;
+
+	&.block-cta-card-link--has-overlay::before {
+		content: "";
+		position: absolute;
+		top: 0;
+		left: 0;
+		z-index: 1;
+		width: 100%;
+		height: 100%;
+		background: linear-gradient(202deg, var(--overlay-start-color) 22.7%, rgba(0, 0, 0, 0.9) 76.78%);
+		/* stylelint-disable-next-line custom-property-no-missing-var-function */
+		transition: --overlay-start-color 0.5s ease-out;
+	}
+
+	@include hover {
+		&.block-cta-card-link--has-overlay::before {
+			--overlay-start-color: rgba(0, 0, 0, 0.3);
+		}
+
+		#{$self}__img-container {
+			transform: scale(1.05);
+		}
+
+		#{$self}__icon {
+			background-color: var(--buttons-icon-button-bg-hover);
+		}
+
+		#{$self}__inner-blocks .wp-block-heading {
+			color: var(--text-link-hover);
+		}
+	}
+
+	&__content {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-end;
+	}
+
+	&__inner-blocks {
+		flex: 1 0 0;
+		max-width: r(670px);
+		padding-right: $spacing-3xs;
+
+		.wp-block-heading {
+			transition: color 0.5s ease-out;
+		}
+	}
+
+	&__icon {
+		@include icon-font($icon-arrow-right, 21);
+		@include btn-reset;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		width: rv(42, 56);
+		height: rv(42, 56);
+		color: var(--buttons-icon-button-icon);
+		border-radius: 50%;
+		background-color: var(--buttons-icon-button-bg);
+		transition: background-color 0.5s ease-out;
+	}
+
+	&__img-container {
+		position: absolute;
+		inset: 0;
+		transition: transform 0.5s ease-out;
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			object-position: center;
+		}
+	}
+}

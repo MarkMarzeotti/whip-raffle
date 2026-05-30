@@ -30,6 +30,13 @@ abstract class Tool {
 	protected $description = '';
 
 	/**
+	 * Category
+	 *
+	 * @var string
+	 */
+	protected $category = '';
+
+	/**
 	 * Input schema
 	 *
 	 * @var array
@@ -64,6 +71,7 @@ abstract class Tool {
 		$schema = array(
 			'label'               => $this->label,
 			'description'         => $this->description,
+			'category'            => $this->category,
 			'input_schema'        => $this->input_schema,
 			'output_schema'       => $this->output_schema,
 			'execute_callback'    => function ( $params ) {

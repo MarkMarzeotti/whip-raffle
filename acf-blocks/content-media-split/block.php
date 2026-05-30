@@ -58,7 +58,7 @@ $template = array(
 );
 
 // Show theme if it isn't in a tabs block.
-$show_theme = ! isset( $context['tabs_fields'] );
+$show_theme = ! isset( $context['acf_data'] );
 
 // Block classes.
 $block_classes  = 'acf-block block-content-media-split';

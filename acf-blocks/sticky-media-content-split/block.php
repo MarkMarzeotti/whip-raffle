@@ -58,15 +58,22 @@ $block_classes .= $acf_block->get_settings_classes( true );
 							<?php foreach ( $slider_blocks as $slider_block ) : ?>
 								<div class="sticky-media-content-split-slider__slide swiper-slide" data-block-id="block_<?php echo esc_attr( $slider_block['block_id'] ); ?>">
 									<?php
+									$video_source = isset( $slider_block['video_source'] ) ? $slider_block['video_source'] : '';
+									$video        = isset( $slider_block['video'] ) ? $slider_block['video'] : '';
+									if ( 'file' === $video_source && ! empty( $video ) ) {
+										$video = wp_get_attachment_url( $video ) ?: $video;
+									}
+
 									get_component(
 										'media',
 										array(
-											'media_type' => isset( $slider_block['media_type'] ) ? $slider_block['media_type'] : '',
-											'image'      => isset( $slider_block['image'] ) ? $slider_block['image'] : '',
-											'caption'    => isset( $slider_block['caption'] ) ? $slider_block['caption'] : '',
-											'video_type' => isset( $slider_block['video_type'] ) ? $slider_block['video_type'] : '',
-											'video'      => isset( $slider_block['video'] ) ? $slider_block['video'] : '',
-											'slider'     => isset( $slider_block['slider'] ) ? $slider_block['slider'] : array(),
+											'media_type'   => isset( $slider_block['media_type'] ) ? $slider_block['media_type'] : '',
+											'image'        => isset( $slider_block['image'] ) ? $slider_block['image'] : '',
+											'caption'      => isset( $slider_block['caption'] ) ? $slider_block['caption'] : '',
+											'video_type'   => isset( $slider_block['video_type'] ) ? $slider_block['video_type'] : '',
+											'video_source' => $video_source,
+											'video'        => $video,
+											'slider'       => isset( $slider_block['slider'] ) ? $slider_block['slider'] : array(),
 										)
 									);
 									?>

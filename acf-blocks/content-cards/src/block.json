@@ -1,32 +1,57 @@
 {
 	"title": "Content Cards",
 	"name": "content-cards",
-	"description": "",
+	"description": "Grid of informational cards for features, services, benefits, staff members, etc.",
 	"icon": "grid-view",
 	"category": "media",
 	"apiVersion": 2,
-	"keywords": [],
+	"keywords": [
+		"cards",
+		"grid",
+		"features",
+		"services",
+		"columns",
+		"multi-column"
+	],
 	"acf": {
 		"mode": "preview",
 		"renderTemplate": "../block.php",
-		"postTypes": ["page"]
+		"postTypes": [
+			"page"
+		]
 	},
 	"supports": {
-		"align": ["left", "center"],
+		"align": [
+			"left",
+			"center"
+		],
 		"anchor": true,
 		"alignContent": false,
 		"alignText": false,
 		"multiple": true,
 		"theme": true,
 		"spacing": {
-			"padding": ["top", "bottom"]
+			"padding": [
+				"top",
+				"bottom"
+			]
 		}
 	},
 	"attributes": {},
 	"styles": [
-		{ "name": "two-columns", "label": "2 Columns", "isDefault": true },
-        { "name": "three-columns", "label": "3 Columns" },
-		{ "name": "four-columns", "label": "4 Columns" }
+		{
+			"name": "two-columns",
+			"label": "2 Columns",
+			"isDefault": true
+		},
+		{
+			"name": "three-columns",
+			"label": "3 Columns"
+		},
+		{
+			"name": "four-columns",
+			"label": "4 Columns"
+		}
 	],
 	"example": {
 		"attributes": {

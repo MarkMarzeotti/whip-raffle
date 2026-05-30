@@ -1,6 +1,6 @@
 import { DataRegistry } from '@wordpress/data';
 import type Vimeo from '@vimeo/player';
-import MicroModal from 'micromodal';
+import type MicroModal from 'micromodal';
 
 interface RegisteredPatternCat {
 	name: string;
@@ -20,11 +20,12 @@ interface BlockRestrictions {
 declare global {
 	interface Window {
 		Vimeo: {
-			Player: typeof Vimeo
+			Player: Vimeo
 		}
-		MicroModal: typeof MicroModal
+		MicroModal: MicroModal
 		impThemes: undefined|ITheme[]
 		impBreakpoints: undefined|IBreakpoints
+		jQuery?: any;
 		hbspt?: any;
 		impTopLevelBlockRestrictions?: BlockRestrictions;
 	}

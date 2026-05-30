@@ -1,11 +1,17 @@
 {
 	"title": "Image Slider",
 	"name": "image-slider",
-	"description": "",
+	"description": "Swipeable image carousel from a gallery. Use for photo galleries or visual showcases.",
 	"icon": "slides",
 	"category": "media",
 	"apiVersion": 2,
-	"keywords": [],
+	"keywords": [
+		"slider",
+		"carousel",
+		"gallery",
+		"slideshow",
+		"images"
+	],
 	"acf": {
 		"mode": "auto",
 		"renderTemplate": "../block.php",
@@ -17,11 +23,9 @@
 		"alignContent": false,
 		"alignText": false,
 		"multiple": true,
+		"theme": true,
 		"spacing": {
-			"padding": [
-				"top",
-				"bottom"
-			]
+			"padding": ["top", "bottom"]
 		}
 	},
 	"attributes": {},

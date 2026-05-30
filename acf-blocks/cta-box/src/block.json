@@ -1,11 +1,17 @@
 {
 	"title": "CTA Box",
 	"name": "cta-box",
-	"description": "",
+	"description": "Prominent call-to-action box with optional background image. Use for conversion-focused sections. This isn't used frequently.",
 	"icon": "button",
 	"category": "media",
 	"apiVersion": 2,
-	"keywords": [],
+	"keywords": [
+		"cta",
+		"call to action",
+		"banner",
+		"promo",
+		"highlight"
+	],
 	"acf": {
 		"mode": "preview",
 		"renderTemplate": "../block.php",

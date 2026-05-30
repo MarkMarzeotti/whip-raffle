@@ -1,15 +1,24 @@
 {
 	"title": "Interior Header",
 	"name": "interior-header",
-	"description": "",
+	"description": "Page hero with for interior pages with breadcrumbs(optional), title, body, buttons, and optional hero media.",
 	"icon": "superhero-alt",
 	"category": "media, hero, header",
 	"apiVersion": 2,
-	"keywords": [],
+	"keywords": [
+		"header",
+		"page header",
+		"hero",
+		"interior",
+		"page title",
+		"banner"
+	],
 	"acf": {
 		"mode": "preview",
 		"renderTemplate": "../block.php",
-		"postTypes": ["page"]
+		"postTypes": [
+			"page"
+		]
 	},
 	"supports": {
 		"align": false,
@@ -26,10 +35,10 @@
 		}
 	},
 	"attributes": {
-        "theme": {
-            "type": "string",
-            "default": "light"
-        }
+		"theme": {
+			"type": "string",
+			"default": "light"
+		}
 	},
 	"example": {
 		"attributes": {

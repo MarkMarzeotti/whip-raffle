@@ -1,0 +1,15 @@
+@use "helpers/init" as *;
+
+.social-links {
+	display: flex;
+	gap: $spacing-xs;
+
+	&__link {
+		text-decoration: none;
+
+		[class^="icon-"] {
+			display: flex;
+			font-size: r(24);
+		}
+	}
+}

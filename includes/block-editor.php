@@ -82,6 +82,7 @@ function get_allowed_content_blocks() {
 		'core/separator',
 		'acf/buttons',
 		'acf/media',
+		'acf/social-links',
 	);
 }
 

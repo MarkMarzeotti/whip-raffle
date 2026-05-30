@@ -165,7 +165,7 @@ class MainHeader {
 		);
 	}
 
-	trapMegaMenu(megaMenuContainer: HTMLElement, triggerElement: HTMLElement) {
+	trapMegaMenu(megaMenuContainer: HTMLElement) {
 		if (!this.header || !this.mobileMenuTrigger) return;
 
 		// Get focusable elements.
@@ -346,7 +346,7 @@ class MainHeader {
 				);
 
 				if (dropdown) {
-					this.trapMegaMenu(dropdown, target);
+					this.trapMegaMenu(dropdown);
 				}
 			}
 		} else if (this.isTouch) {

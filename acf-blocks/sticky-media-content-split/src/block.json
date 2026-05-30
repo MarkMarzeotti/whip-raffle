@@ -1,31 +1,33 @@
 {
 	"title": "Sticky Media Content Split",
 	"name": "sticky-media-content-split",
-	"description": "",
+	"description": "Scrollytelling layout where media stays pinned while content sections scroll past it.",
 	"icon": "align-pull-left",
 	"category": "media",
 	"apiVersion": 2,
-	"keywords": [],
+	"keywords": [
+		"sticky",
+		"scroll",
+		"media split",
+		"scrollytelling",
+		"pinned media"
+	],
 	"acf": {
 		"mode": "preview",
 		"renderTemplate": "../block.php",
-		"postTypes": ["page"]
+		"postTypes": [
+			"page"
+		]
 	},
 	"supports": {
-		"align": [
-			"right",
-			"left"
-		],
+		"align": ["right", "left"],
 		"anchor": true,
 		"alignContent": false,
 		"alignText": false,
 		"multiple": true,
 		"theme": false,
 		"spacing": {
-			"padding": [
-				"top",
-				"bottom"
-			]
+			"padding": ["top", "bottom"]
 		}
 	},
 	"attributes": {
@@ -39,13 +41,7 @@
 			"data": {}
 		}
 	},
-	"script": [
-		"file:./js/script.ts",
-		"swiperjs"
-	],
+	"script": ["file:./js/script.ts", "swiperjs"],
 	"editorStyle": "file:./css/editor.css",
-	"style": [
-		"file:./css/style.css",
-		"swiperjs"
-	]
+	"style": ["file:./css/style.css", "swiperjs"]
 }

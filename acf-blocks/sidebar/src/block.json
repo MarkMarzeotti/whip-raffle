@@ -1,17 +1,23 @@
 {
 	"title": "Sidebar",
 	"name": "sidebar",
-	"description": "",
+	"description": "Flexible sidebar content area.",
 	"icon": "media-default",
 	"category": "embed",
 	"apiVersion": 2,
-	"keywords": [],
+	"keywords": [
+		"sidebar",
+		"aside",
+		"rail"
+	],
 	"acf": {
 		"mode": "preview",
 		"renderTemplate": "../block.php",
 		"postTypes": []
 	},
-	"parent": ["acf/content-sidebar"],
+	"parent": [
+		"acf/content-sidebar"
+	],
 	"supports": {
 		"align": false,
 		"anchor": true,
@@ -20,7 +26,10 @@
 		"multiple": true,
 		"theme": false,
 		"spacing": {
-			"padding": ["top", "bottom"]
+			"padding": [
+				"top",
+				"bottom"
+			]
 		}
 	},
 	"attributes": {},

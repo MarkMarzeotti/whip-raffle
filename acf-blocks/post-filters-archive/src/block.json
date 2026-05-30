@@ -1,34 +1,42 @@
 {
-    "title": "Post Filters Archive",
-    "name": "post-filters-archive",
-    "description" : "",
-    "icon": "filter",
-    "category": "embed",
-    "apiVersion": 2,
-    "keywords": [],
-    "acf": {
-        "mode": "auto",
-        "renderTemplate": "../block.php",
+	"title": "Post Filters Archive",
+	"name": "post-filters-archive",
+	"description": "Filterable post listing with search, taxonomy filters, and pagination. Use for blog, resource, or CPT archive pages.",
+	"icon": "filter",
+	"category": "embed",
+	"apiVersion": 2,
+	"keywords": [
+		"archive",
+		"blog",
+		"posts",
+		"filter",
+		"search",
+		"pagination",
+		"listing"
+	],
+	"acf": {
+		"mode": "auto",
+		"renderTemplate": "../block.php",
 		"postTypes": []
-    },
-    "supports": {
-        "align": false,
-        "anchor": true,
-        "alignContent": false,
-        "alignText": false,
-        "multiple": true,
+	},
+	"supports": {
+		"align": false,
+		"anchor": true,
+		"alignContent": false,
+		"alignText": false,
+		"multiple": true,
 		"theme": true,
-        "spacing": {
-            "padding": [
-                "top",
-                "bottom"
-            ]
-        }
-    },
-    "attributes": {},
-    "example": {
-        "attributes": {
-            "data": {}
-        }
-    }
+		"spacing": {
+			"padding": [
+				"top",
+				"bottom"
+			]
+		}
+	},
+	"attributes": {},
+	"example": {
+		"attributes": {
+			"data": {}
+		}
+	}
 }

@@ -13,9 +13,7 @@ const FiltersBar = ({ children }: IProps) => {
 	const taxEntries = Object.entries(tax);
 
 	const isActive =
-		Object.values(selectedTax).length > 0 ||
-		selectedTax !== initSelectedTax ||
-		searchQuery !== '';
+		JSON.stringify(selectedTax) !== JSON.stringify(initSelectedTax) || searchQuery !== '';
 
 	const handleOnClick = () => {
 		if (clearFilters) {

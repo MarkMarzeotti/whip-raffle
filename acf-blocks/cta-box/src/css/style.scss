@@ -33,8 +33,8 @@
 			display: flex;
 			flex-direction: column-reverse;
 			row-gap: $spacing-lg;
-			align-items: center;
 			column-gap: $spacing-xl;
+			align-items: center;
 
 			@include media-breakpoint-up(md) {
 				flex-direction: row;
@@ -68,8 +68,8 @@
 		display: flex;
 		flex-direction: column;
 		row-gap: $spacing-margin-bottom-body-norm;
-		align-items: center;
 		column-gap: $spacing-xl;
+		align-items: center;
 
 		@include media-breakpoint-up(md) {
 			flex-direction: row;

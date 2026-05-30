@@ -49,12 +49,14 @@
 		list-style: none;
 
 		li {
-			display: flex;
-			gap: $spacing-xs;
+			position: relative;
+			padding-left: calc(#{$spacing-xs} + #{r(24)});
 
 			&::after {
 				@include icon-font($icon-checkmark, 24, false);
-				order: -1;
+				position: absolute;
+				top: 0;
+				left: 0;
 				color: var(--general-accent);
 			}
 		}

@@ -1,0 +1,276 @@
+@use "helpers/init" as *;
+
+.hs-form-html {
+	[data-hsfc-id="Renderer"] {
+		.hsfc-Form {
+			--hsf-default-background__padding: 0;
+			--hsf-default-row__horizontal-spacing: #{$spacing-sm};
+			--hsf-default-row__vertical-spacing: #{$spacing-sm};
+			--hsf-default-module__vertical-spacing: #{$spacing-xs};
+			--hsf-default-field-label__font-family: #{$font-family-body};
+			--hsf-default-field-label__font-size: #{r(17)};
+			--hsf-default-field-label__color: var(--text-body);
+			--hsf-default-field-input__font-family: #{$font-family-body};
+			--hsf-default-field-input__font-size: #{r(16)};
+			--hsf-default-field-input__color: var(--text-form-placeholder-text);
+			--hsf-default-field-input__background-color: var(--general-form-field-bg);
+			--hsf-default-field-input__border-color: var(--general-line);
+			--hsf-default-field-input__border-width: 1px;
+			--hsf-default-field-input__border-style: solid;
+			--hsf-default-field-input__border-radius: #{$border-radius};
+			--hsf-default-field-input__padding: #{$spacing-2xs $spacing-xs};
+			--hsf-default-field-input__placeholder-color: var(--text-body);
+			--hsf-default-field-textarea__font-family: #{$font-family-body};
+			--hsf-default-field-textarea__color: var(--text-form-placeholder-text);
+			--hsf-default-field-textarea__background-color: var(--general-form-field-bg);
+			--hsf-default-field-textarea__border-color: var(--general-line);
+			--hsf-default-field-textarea__border-radius: #{$border-radius};
+			--hsf-default-field-textarea__padding: #{$spacing-2xs $spacing-xs};
+			--hsf-default-field-checkbox__background-color: var(--general-form-field-bg);
+			--hsf-default-field-checkbox__border-color: var(--general-line);
+			--hsf-default-field-checkbox__padding: 0;
+			--hsf-default-field-radio__background-color: var(--general-form-field-bg);
+			--hsf-default-field-radio__border-color: var(--general-line);
+			--hsf-default-button__font-family: $font-family-button;
+			--hsf-default-button__font-size: #{r(17)};
+			--hsf-default-button__font-weight: 500;
+			--hsf-default-button__color: #{$buttons-primary-text-light};
+			--hsf-default-button__background-color: #{$buttons-primary-bg-light};
+			--hsf-default-button__border-radius: #{$border-radius};
+			--hsf-default-button__padding: #{rv(10, 17) calc(#{$spacing-sm} - 1px)};
+			--hsf-default-button--hover__background-color: #{$buttons-primary-bg-hover-light};
+			--hsf-default-erroralert__color: var(--text-warning);
+			--hsf-default-navigationrow-buttons-single__justify-content: flex-start;
+			// Row layout - 2 columns on desktop
+			.hsfc-Row {
+				display: flex;
+				flex-direction: column;
+				gap: $spacing-sm;
+
+				@include media-breakpoint-up(md) {
+					flex-direction: row;
+				}
+			}
+
+			.hsfc-ErrorAlert {
+				font-size: $font-size-2xs;
+			}
+
+			// Field containers - equal width in rows
+			.hsfc-TextField,
+			.hsfc-EmailField,
+			.hsfc-PhoneField,
+			.hsfc-SelectField,
+			.hsfc-TextareaField {
+				@include action-form-input(false);
+				flex: 1 1 0;
+				min-width: 0;
+			}
+
+			.hsfc-FieldLabel {
+				font-weight: 600;
+				line-height: 1.6;
+
+				a {
+					color: var(--text-link);
+				}
+			}
+
+			.hsfc-FieldLabel__RequiredIndicator {
+				color: var(--text-warning);
+			}
+
+			.hsfc-CheckboxInput,
+			.hsfc-SelectInput,
+			.hsfc-PhoneInput,
+			.hsfc-TextInput,
+			.hsfc-TextareaInput {
+				transition: background-color 0.3s ease, border-color 0.3s ease;
+
+				@include hover {
+					border-color: var(--general-action);
+					box-shadow: none;
+				}
+			}
+
+			.hsfc-TextareaInput {
+				height: auto;
+				min-height: r(120);
+				resize: vertical;
+			}
+
+			// Phone input with country selector
+			.hsfc-PhoneInput {
+				display: flex;
+				border: 1px solid var(--general-line);
+				border-radius: $border-radius;
+				background-color: var(--general-form-field-bg);
+				overflow: hidden;
+
+				&:focus-within {
+					border-color: var(--general-action);
+				}
+
+				> .hsfc-TextInput {
+					border: 0;
+					border-radius: 0;
+
+					&:focus {
+						border: 0;
+					}
+				}
+			}
+
+			.hsfc-PhoneInput__FlagAndCaret {
+				display: flex;
+				align-items: center;
+				padding-inline: $spacing-xs;
+				border: 0;
+				border-right: 1px solid $general-line-white !important;
+				border-radius: 0;
+				background-color: var(--general-form-field-bg);
+			}
+
+			.hsfc-PhoneInput__FlagAndCaret__Caret {
+				width: 0;
+				height: 0;
+				margin-left: $spacing-3xs;
+				border-top: 5px solid var(--general-action);
+				border-right: 4px solid transparent;
+				border-left: 4px solid transparent;
+			}
+
+			// Country dropdown
+			.hsfc-DropdownOptions {
+				position: absolute;
+				z-index: 100;
+				width: 100%;
+				max-height: r(250);
+				border: 1px solid var(--general-line);
+				border-radius: $border-radius;
+				background-color: #fff;
+				box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+				overflow-y: auto;
+
+				&__Search {
+					padding: $spacing-xs;
+					border-bottom: 1px solid var(--general-line);
+					background-color: var(--general-form-field-bg);
+
+					.hsfc-TextInput {
+						height: r(40);
+						border-color: $general-line-white;
+
+						&::placeholder {
+							color: var(--text-form-placeholder-text);
+						}
+					}
+				}
+
+				&__List {
+					margin: 0;
+					padding: 0;
+					list-style: none;
+
+					&__ListItem {
+						margin: 0;
+						padding: $spacing-xs;
+						cursor: pointer;
+						transition: background-color 0.2s ease;
+
+						@include hover {
+							background-color: var(--general-form-field-bg);
+						}
+
+						&--selected {
+							font-weight: 600;
+							background-color: var(--general-form-field-bg);
+						}
+					}
+				}
+			}
+
+			// Checkbox field
+			.hsfc-CheckboxInput {
+				width: r(17);
+				height: r(17);
+				min-width: r(17);
+				margin-top: r(4.5) !important;
+				border-radius: 0;
+
+				&:checked {
+					border-color: var(--general-action);
+					background-color: var(--general-action);
+				}
+
+				&:checked::after {
+					background-color: #fff;
+				}
+			}
+
+			.hsfc-CheckboxField {
+				.hsfc-FieldLabel {
+					display: flex;
+					gap: $spacing-2xs;
+					align-items: flex-start;
+					font-weight: 400;
+
+					a {
+						color: var(--text-link);
+						font-weight: 700;
+
+						@include hover {
+							color: var(--text-link-hover);
+						}
+					}
+				}
+			}
+
+			// Select field styling
+			.hsfc-SelectInput {
+				padding-right: $spacing-lg;
+				background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M12.0001 14.95L3.81862 6.63867L2.39331 8.04171L12.0001 17.801L21.6068 8.04171L20.1815 6.63867L12.0001 14.95Z' fill='%230a0e45'/%3E%3C/svg%3E%0A");
+				background-repeat: no-repeat;
+				background-position: right $spacing-xs center;
+				background-size: r(17) r(17);
+				appearance: none;
+			}
+
+			// reCAPTCHA
+			.hsfc-ReCaptchaV2 {
+				margin-block: $spacing-xs;
+			}
+
+			// Button row
+			.hsfc-NavigationRow {
+				margin-top: $spacing-2xs;
+
+				&__Buttons {
+					display: flex;
+				}
+			}
+
+			.hsfc-Button {
+				@include btn-primary;
+				padding-block: rv(10, 17);
+				padding-inline: calc(#{$spacing-sm} - 1px);
+
+				@include hover {
+					color: var(--buttons-primary-text-hover);
+					border-color: var(--buttons-primary-border-hover);
+					background: var(--buttons-primary-bg-hover);
+					transform: scale(1.05);
+
+					.btn-text {
+						transform: translateY(-100%);
+					}
+
+					&::before {
+						top: 0;
+						transform: translateX(-50%, -50%);
+					}
+				}
+			}
+		}
+	}
+}

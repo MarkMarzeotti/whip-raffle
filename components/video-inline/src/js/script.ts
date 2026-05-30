@@ -21,5 +21,10 @@ playBtns.forEach((playBtn) => {
 				iframe.classList.add('visible');
 			}
 		}
+
+		const fileVideo = video.querySelector<HTMLVideoElement>('video');
+		if (fileVideo) {
+			fileVideo.play();
+		}
 	});
 });

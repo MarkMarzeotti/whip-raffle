@@ -52,16 +52,18 @@ if (
 	$category = isset( $post ) && is_a( $post, 'WP_Post' ) ? get_primary_term( $post, 'category' ) : null;
 	if ( $category ) {
 		$remaining_posts = get_posts(
-			$args,
-			array(
-				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
-				'tax_query' => array(
-					array(
-						'taxonomy' => 'category',
-						'field'    => 'term_id',
-						'terms'    => $category->term_id,
+			array_merge(
+				$args,
+				array(
+					// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+					'tax_query' => array(
+						array(
+							'taxonomy' => 'category',
+							'field'    => 'term_id',
+							'terms'    => $category->term_id,
+						),
 					),
-				),
+				)
 			)
 		);
 
@@ -105,7 +107,7 @@ if ( ! empty( $post_objects ) ) :
 			<div class="post-slider">
 				<div class="post-slider__slides swiper-wrapper">
 					<?php
-					$card_theme = 'light' === $acf_block->get_theme() ? 'gray' : 'light';
+					$card_theme = 'white' === $acf_block->get_theme() ? 'light' : 'white';
 
 					foreach ( $post_objects as $post_object ) :
 						?>

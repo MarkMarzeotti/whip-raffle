@@ -1,15 +1,23 @@
 {
 	"title": "Breadcrumbs",
 	"name": "breadcrumbs",
-	"description": "",
+	"description": "Shows the page hierarchy path from homepage to the current page for wayfinding.",
 	"icon": "admin-home",
 	"category": "text",
 	"apiVersion": 2,
-	"keywords": [],
+	"keywords": [
+		"breadcrumbs",
+		"navigation",
+		"hierarchy",
+		"path",
+		"wayfinding"
+	],
 	"acf": {
 		"mode": "preview",
 		"renderTemplate": "../block.php",
-		"postTypes": ["page"]
+		"postTypes": [
+			"page"
+		]
 	},
 	"supports": {
 		"align": false,

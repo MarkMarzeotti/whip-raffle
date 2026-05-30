@@ -1,11 +1,18 @@
 {
 	"title": "Logo Slider",
 	"name": "logo-slider",
-	"description": "",
+	"description": "Scrolling carousel of logos. Use for client, partner, or brand showcases.",
 	"icon": "embed-photo",
 	"category": "media",
 	"apiVersion": 2,
-	"keywords": [],
+	"keywords": [
+		"logos",
+		"logo slider",
+		"clients",
+		"partners",
+		"brands",
+		"carousel"
+	],
 	"acf": {
 		"mode": "auto",
 		"renderTemplate": "../block.php",
@@ -17,12 +24,9 @@
 		"alignContent": false,
 		"alignText": false,
 		"multiple": true,
-		"theme": false,
+		"theme": true,
 		"spacing": {
-			"padding": [
-				"top",
-				"bottom"
-			]
+			"padding": ["top", "bottom"]
 		}
 	},
 	"attributes": {},
@@ -31,7 +35,13 @@
 			"data": {}
 		}
 	},
-	"script": ["file:./js/script.ts", "swiperjs"],
+	"script": [
+		"file:./js/script.ts",
+		"swiperjs"
+	],
 	"editorStyle": "file:./css/editor.css",
-	"style": ["file:./css/style.css", "swiperjs"]
+	"style": [
+		"file:./css/style.css",
+		"swiperjs"
+	]
 }

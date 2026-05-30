@@ -10,14 +10,15 @@
 $args = wp_parse_args(
 	$args,
 	array(
-		'image'      => 0,
-		'image_size' => '3x2-md',
-		'media_type' => 'image',
-		'video'      => '',
-		'video_type' => '',
-		'slider'     => array(),
-		'caption'    => '',
-		'is_preview' => false,
+		'image'        => 0,
+		'image_size'   => '3x2-md',
+		'media_type'   => 'image',
+		'video_source' => 'hosted',
+		'video'        => '',
+		'video_type'   => '',
+		'slider'       => array(),
+		'caption'      => '',
+		'is_preview'   => false,
 	)
 );
 
@@ -86,8 +87,9 @@ $component_classes .= ! empty( $args['video_type'] ) && ! empty( $args['video'] 
 				get_component(
 					'video-lightbox',
 					array(
-						'video_url' => $args['video'],
-						'id'        => 'modal-' . $unique_id,
+						'video_source' => $args['video_source'],
+						'video_url'    => $args['video'],
+						'id'           => 'modal-' . $unique_id,
 					)
 				);
 			}
@@ -98,9 +100,10 @@ $component_classes .= ! empty( $args['video_type'] ) && ! empty( $args['video'] 
 				get_component(
 					'video-inline',
 					array(
-						'video_url' => $args['video'],
-						'autoplay'  => false,
-						'id'        => $video_id,
+						'video_source' => $args['video_source'],
+						'video_url'    => $args['video'],
+						'autoplay'     => false,
+						'id'           => $video_id,
 					)
 				);
 
@@ -121,8 +124,9 @@ $component_classes .= ! empty( $args['video_type'] ) && ! empty( $args['video'] 
 				get_component(
 					'video-inline',
 					array(
-						'video_url' => $args['video'],
-						'autoplay'  => true,
+						'video_source' => $args['video_source'],
+						'video_url'    => $args['video'],
+						'autoplay'     => true,
 					)
 				);
 			}

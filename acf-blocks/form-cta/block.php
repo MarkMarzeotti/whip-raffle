@@ -31,12 +31,13 @@ $template = array(
 	),
 );
 
-$form             = get_field( 'form' ) ?? 1;
-$form_provider    = get_field( 'form_provider' ) ?? '';
-$portal_id        = get_field( 'portal_id' ) ?? '';
-$form_id          = get_field( 'form_id' ) ?? '';
-$headline         = get_field( 'headline' );
-$background_image = get_field( 'background_image' );
+$form                 = get_field( 'form' ) ?? 1;
+$form_provider        = get_field( 'form_provider' ) ?? '';
+$portal_id            = get_field( 'portal_id' ) ?? '';
+$form_id              = get_field( 'form_id' ) ?? '';
+$headline             = get_field( 'headline' );
+$background_image     = get_field( 'background_image' );
+$hubspot_form_version = get_field( 'hubspot_form_version', 'option' ) ?? 'v3';
 
 $theme = $acf_block->get_theme();
 
@@ -75,11 +76,32 @@ if ( ! empty( $background_image ) ) {
 					<?php
 					if ( ! is_admin() ) {
 						if ( 'formidable' === $form_provider && ! empty( $form ) && class_exists( 'FrmFormsController' ) ) {
-							echo FrmFormsController::get_form_shortcode( array( 'id' => $form ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							get_component(
+								'formidable',
+								array(
+									'form' => $form,
+								)
+							);
 						} elseif ( 'hubspot' === $form_provider && ! empty( $portal_id ) && ! empty( $form_id ) ) {
-							?>
-							<div id="hbspt-form-<?= esc_attr( $acf_block->get_id() ); ?>" class="hbspt-form" data-hubspot-portal-id="<?= esc_attr( $portal_id ); ?>" data-hubspot-form="<?= esc_attr( $form_id ); ?>"></div>
-							<?php
+							if ( 'v2' === $hubspot_form_version ) {
+								get_component(
+									'hubspot-legacy',
+									array(
+										'block_id'  => $acf_block->get_id(),
+										'portal_id' => $portal_id,
+										'form_id'   => $form_id,
+									)
+								);
+							} else {
+								get_component(
+									'hubspot',
+									array(
+										'block_id'  => $acf_block->get_id(),
+										'portal_id' => $portal_id,
+										'form_id'   => $form_id,
+									)
+								);
+							}
 						} else {
 							echo '<strong>Form not found.</strong>';
 						}

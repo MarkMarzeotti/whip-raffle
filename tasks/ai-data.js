@@ -36,6 +36,9 @@ function generateAIData(cb) {
 	const contentBlocks = extractContentBlocks();
 	const allowedCoreBlocks = extractAllowedCoreBlocks();
 
+	// Track clone references found during field processing
+	const cloneRefs = new Set();
+
 	const data = {
 		variables: {
 			$CONTENT_BLOCKS: contentBlocks,
@@ -43,6 +46,7 @@ function generateAIData(cb) {
 		},
 		blocks: [],
 		components: [],
+		cloned_fields: {},
 		generatedAt: new Date().toISOString()
 	};
 
@@ -57,10 +61,15 @@ function generateAIData(cb) {
 			const blockData = {
 				title: blockJson.title,
 				name: blockJson.name,
+				description: blockJson.description || '',
 				supports: {},
 				attributes: blockJson.attributes || {},
 				styles: blockJson.styles || []
 			};
+
+			// Post type support
+			const postTypes = blockJson.acf && blockJson.acf.postTypes;
+			blockData.postTypes = (postTypes && postTypes.length > 0) ? postTypes : 'all';
 
 			// Copy supports, excluding spacing
 			if (blockJson.supports) {
@@ -80,7 +89,7 @@ function generateAIData(cb) {
 
 			if (acfFieldGroup) {
 				const acfData = JSON.parse(fs.readFileSync(acfFieldGroup, 'utf8'));
-				blockData.acfFields = filterACFFields(acfData.fields);
+				blockData.acfFields = filterACFFields(acfData.fields, cloneRefs);
 			}
 
 			// Check if mode is preview and get innerBlocks info
@@ -133,6 +142,11 @@ function generateAIData(cb) {
 		}
 	});
 
+	// Resolve cloned fields
+	if (cloneRefs.size > 0) {
+		data.cloned_fields = resolveCloneRefs(cloneRefs);
+	}
+
 	// TODO: Process components
 
 	// Write to dist folder
@@ -146,7 +160,7 @@ function generateAIData(cb) {
 /**
  * Filter ACF fields to only include relevant properties
  */
-function filterACFFields(fields) {
+function filterACFFields(fields, cloneRefs) {
 	if (!fields) return [];
 
 	return fields.map(field => {
@@ -162,13 +176,72 @@ function filterACFFields(fields) {
 		if (field.required) filtered.required = field.required;
 		if (field.default_value !== undefined) filtered.default_value = field.default_value;
 
+		// Track clone references
+		if (field.type === 'clone' && field.clone) {
+			filtered.clone = field.clone;
+			if (field.prefix_name) filtered.prefix_name = field.prefix_name;
+			field.clone.forEach(ref => cloneRefs.add(ref));
+		}
+
 		// Recursively filter sub_fields for repeater/group fields
 		if (field.sub_fields) {
-			filtered.sub_fields = filterACFFields(field.sub_fields);
+			filtered.sub_fields = filterACFFields(field.sub_fields, cloneRefs);
 		}
 
 		return filtered;
 	});
+}
+
+/**
+ * Resolve clone references to their actual fields
+ */
+function resolveCloneRefs(cloneRefs) {
+	const acfFiles = glob.sync('./acf-json/group_*.json');
+	const resolved = {};
+
+	// Load all ACF files once
+	const allGroups = acfFiles.map(file => JSON.parse(fs.readFileSync(file, 'utf8')));
+
+	cloneRefs.forEach(ref => {
+		if (ref.startsWith('group_')) {
+			// Clone references an entire field group - find it and return its fields
+			const group = allGroups.find(g => g.key === ref);
+			if (group && group.fields) {
+				resolved[ref] = {
+					title: group.title,
+					fields: filterACFFields(group.fields, new Set())
+				};
+			}
+		} else if (ref.startsWith('field_')) {
+			// Clone references a specific field - search all groups for it
+			for (const group of allGroups) {
+				const found = findFieldByKey(group.fields, ref);
+				if (found) {
+					resolved[ref] = filterACFFields([found], new Set())[0];
+					break;
+				}
+			}
+		}
+	});
+
+	return resolved;
+}
+
+/**
+ * Recursively find a field by key in a fields array
+ */
+function findFieldByKey(fields, key) {
+	if (!fields) return null;
+
+	for (const field of fields) {
+		if (field.key === key) return field;
+		if (field.sub_fields) {
+			const found = findFieldByKey(field.sub_fields, key);
+			if (found) return found;
+		}
+	}
+
+	return null;
 }
 
 /**

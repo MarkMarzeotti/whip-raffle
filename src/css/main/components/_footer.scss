@@ -79,17 +79,6 @@
 		}
 	}
 
-	&__socials {
-		display: flex;
-		gap: $spacing-xs;
-	}
-
-	&__social {
-		[class^="icon-"] {
-			display: flex;
-			font-size: r(24);
-		}
-	}
 
 	&__bottom {
 		border-top: 1px solid var(--general-line);

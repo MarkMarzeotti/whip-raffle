@@ -4,23 +4,21 @@ node_modules/
 dist
 tsconfig.tsbuildinfo
 css-variables.json
+/src/css/iconfont/
+/src/css/helpers/_icon-variables.scss
+
+# we use npm now
+yarn.lock
 
 # OS Files
 .DS_Store
 
-# environment specific files
+# environment & local files
 .env
 .cursor/mcp.json
 .mcp.json
 .claude/settings.local.json
-
-# log files
-*.log
-
-# generated files
-/src/css/iconfont/
-/src/css/helpers/_icon-variables.scss
+.claude/site-data/
 .playwright-mcp/
-
-# yarn generated lock file
-yarn.lock
+*.sql
+*.log

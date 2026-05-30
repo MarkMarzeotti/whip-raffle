@@ -1,16 +1,25 @@
 {
 	"title": "Content & Media Split",
 	"name": "content-media-split",
-	"description": "",
+	"description": "Side-by-side layout pairing text with an image or video. Commonly used for alternating content sections. Reorder children to swap media alignment on desktop.",
 	"icon": "format-image",
 	"category": "media",
 	"apiVersion": 2,
-	"keywords": [],
-	"usesContext": ["tabs_fields"],
+	"keywords": [
+		"split",
+		"two column",
+		"media",
+		"side by side",
+		"image text",
+		"50/50"
+	],
+	"usesContext": ["acf_data"],
 	"acf": {
 		"mode": "preview",
 		"renderTemplate": "../block.php",
-		"postTypes": ["page"]
+		"postTypes": [
+			"page"
+		]
 	},
 	"supports": {
 		"anchor": true,
@@ -26,14 +35,14 @@
 		}
 	},
 	"attributes": {
-        "align": {
-            "type": "string",
-            "default": "right"
-        },
-        "alignContent": {
-            "type": "string",
-            "default": "center"
-        }
+		"align": {
+			"type": "string",
+			"default": "right"
+		},
+		"alignContent": {
+			"type": "string",
+			"default": "center"
+		}
 	},
 	"example": {
 		"attributes": {

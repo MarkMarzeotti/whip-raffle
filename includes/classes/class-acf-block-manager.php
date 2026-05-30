@@ -122,11 +122,10 @@ class ACF_Block_Manager {
 							if ( is_readable( $css_file_path ) ) {
 								wp_deregister_style( 'acf-' . $block_name . '-style' );
 
-								wp_enqueue_style(
+								imp_enqueue_theme_style(
 									'acf-' . $block_name . '-style',
-									get_stylesheet_directory_uri() . '/acf-blocks/' . $block_name . '/dist/' . $relative_css_path,
-									$deps,
-									filemtime( $css_file_path )
+									'/acf-blocks/' . $block_name . '/dist/' . $relative_css_path,
+									$deps
 								);
 							}
 						}

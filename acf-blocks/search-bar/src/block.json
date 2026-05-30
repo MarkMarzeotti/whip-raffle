@@ -1,11 +1,16 @@
 {
 	"title": "Search Bar",
 	"name": "search-bar",
-	"description": "",
+	"description": "Site search input. Typically used on 404, archive pages, or rarely a hero.",
 	"icon": "search",
 	"category": "embed",
 	"apiVersion": 2,
-	"keywords": [],
+	"keywords": [
+		"search",
+		"search bar",
+		"find",
+		"lookup"
+	],
 	"acf": {
 		"mode": "preview",
 		"renderTemplate": "../block.php",

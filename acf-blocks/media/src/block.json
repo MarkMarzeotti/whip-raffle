@@ -1,11 +1,18 @@
 {
 	"title": "Media",
 	"name": "media",
-	"description": "",
+	"description": "Displays a single image, video (lightbox, inline, or inline autoplay), or image slider with optional caption.",
 	"icon": "format-image",
 	"category": "media",
 	"apiVersion": 2,
-	"keywords": ["image", "video"],
+	"keywords": [
+		"image",
+		"video",
+		"media",
+		"slider",
+		"lightbox",
+		"embed"
+	],
 	"acf": {
 		"mode": "auto",
 		"renderTemplate": "../block.php",

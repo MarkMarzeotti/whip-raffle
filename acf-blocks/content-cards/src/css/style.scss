@@ -67,7 +67,7 @@
 	&--show-icon-bg-color {
 		#{$self}__icon {
 			border: 1px solid var(--general-line);
-			background-color: var(--general-bg);
+			background-color: var(--general-bg) !important; // override theme settings.
 
 			[class^="icon-"] {
 				color: var(--graphics-iconography);
@@ -127,13 +127,21 @@
 		height: r(85);
 		margin-bottom: $spacing-md;
 		border-radius: $border-radius;
-		background-color: transparent;
+		background-color: transparent !important; // override theme settings.
 
 		[class^="icon-"] {
 			display: flex;
 			color: var(--general-accent);
 			font-size: r(50);
 		}
+	}
+
+	&__icon-img {
+		width: auto;
+		height: auto;
+		max-width: 100%;
+		max-height: 100%;
+		object-fit: contain;
 	}
 
 	&__img-container {

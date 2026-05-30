@@ -1,11 +1,17 @@
 {
 	"title": "Supertext",
 	"name": "supertext",
-	"description": "",
+	"description": "Acts as a wrapper for overline text, often used to label a heading or section. Use paragraph block instead with a test style if not needed for the layout.",
 	"icon": "minus",
 	"category": "text",
 	"apiVersion": 2,
-	"keywords": [],
+	"keywords": [
+		"supertext",
+		"overline",
+		"eyebrow",
+		"kicker",
+		"label"
+	],
 	"parent": [
 		"acf/content-split"
 	],
@@ -33,7 +39,5 @@
 		"attributes": {
 			"data": {}
 		}
-	},
-	"editorStyle": "file:./css/editor.css",
-	"style": "file:./css/style.css"
+	}
 }

@@ -21,6 +21,35 @@
             "selected": 0
         },
         {
+            "key": "field_6979431a3c62b",
+            "label": "Hubspot Form Version",
+            "name": "hubspot_form_version",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "If the website uses Hubspot for forms, define the version used here.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "v2": "Legacy (v2)",
+                "v3": "Current (v3)"
+            },
+            "default_value": "v3",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "allow_in_bindings": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": "",
+            "create_options": 0,
+            "save_options": 0
+        },
+        {
             "key": "field_6723b3edf14f1",
             "label": "Phone Number",
             "name": "phone_number",
@@ -551,5 +580,6 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1757357231
+    "display_title": "",
+    "modified": 1769556359
 }

@@ -1,6 +1,6 @@
 <?php
 /**
- * Modify used CSS function to ignore compontent inline style tags
+ * Modify used CSS function to ignore component inline style tags
  *
  * @package imp
  */

@@ -1,11 +1,17 @@
 {
 	"title": "Content",
 	"name": "content",
-	"description": "",
+	"description": "General-purpose rich text area. Used as a child inside layout blocks like splits and sidebars.",
 	"icon": "welcome-add-page",
 	"category": "text",
 	"apiVersion": 2,
-	"keywords": [],
+	"keywords": [
+		"content",
+		"text",
+		"rich text",
+		"wysiwyg",
+		"body"
+	],
 	"parent": [
 		"acf/content-split",
 		"acf/content-media-split"
@@ -34,7 +40,5 @@
 		"attributes": {
 			"data": {}
 		}
-	},
-	"editorStyle": "file:./css/editor.css",
-	"style": "file:./css/style.css"
+	}
 }

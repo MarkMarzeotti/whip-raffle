@@ -24,7 +24,7 @@ if ( ! empty( $style ) ) {
 
 if ( is_array( $images ) && ! empty( $images ) ) :
 	?>
-	<section class="<?= esc_attr( $block_classes ); ?>" id="<?= esc_attr( $acf_block->get_id() ); ?>" data-theme="light">
+	<section class="<?= esc_attr( $block_classes ); ?>" id="<?= esc_attr( $acf_block->get_id() ); ?>" data-theme="<?= esc_attr( $acf_block->get_theme() ); ?>">
 		<div class="container">
 			<?php
 			get_component(

@@ -33,6 +33,18 @@ gulp.task('block-add', async function (done) {
 				message: 'Category (text, media, embed, etc): ',
 				validate: (input) => input.trim() !== '' || 'The category cannot be blank',
 			},
+			{
+				type: 'confirm',
+				name: 'topLevel',
+				message: 'Is this a top-level block?',
+				default: true,
+			},
+			{
+				type: 'confirm',
+				name: 'innerBlocks',
+				message: 'Does this block use InnerBlocks?',
+				default: true,
+			},
 		]);
 
 		// Sanitize the title and create block directory name

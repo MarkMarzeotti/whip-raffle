@@ -1,15 +1,24 @@
 {
 	"title": "Featured Post",
 	"name": "featured-post",
-	"description": "",
+	"description": "Spotlights a single post with its image, title, date, and excerpt. Use for editorial highlights.",
 	"icon": "star-filled",
 	"category": "text, media, embed",
 	"apiVersion": 2,
-	"keywords": [],
+	"keywords": [
+		"featured",
+		"post",
+		"article",
+		"highlight",
+		"hero post",
+		"blog"
+	],
 	"acf": {
 		"mode": "auto",
 		"renderTemplate": "../block.php",
-		"postTypes": ["page"]
+		"postTypes": [
+			"page"
+		]
 	},
 	"supports": {
 		"align": [

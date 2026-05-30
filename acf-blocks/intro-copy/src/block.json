@@ -1,24 +1,37 @@
 {
 	"title": "Intro Copy",
 	"name": "intro-copy",
-	"description": "",
+	"description": "Section introduction with overline label and headline. Often used to introduce a new page section using the same theme.",
 	"icon": "editor-textcolor",
 	"category": "text",
 	"apiVersion": 2,
-	"keywords": [],
+	"keywords": [
+		"intro",
+		"introduction",
+		"section heading",
+		"overline",
+		"supertext",
+		"lead"
+	],
 	"acf": {
 		"mode": "preview",
 		"renderTemplate": "../block.php",
 		"postTypes": []
 	},
 	"supports": {
-		"align": ["left", "center"],
+		"align": [
+			"left",
+			"center"
+		],
 		"anchor": true,
 		"alignContent": false,
 		"multiple": true,
 		"theme": true,
 		"spacing": {
-			"padding": ["top", "bottom"]
+			"padding": [
+				"top",
+				"bottom"
+			]
 		}
 	},
 	"attributes": {
@@ -33,8 +46,15 @@
 		}
 	},
 	"styles": [
-		{ "name": "default", "label": "Default", "isDefault": true },
-		{ "name": "reduced-gap", "label": "Reduced Gap" }
+		{
+			"name": "default",
+			"label": "Default",
+			"isDefault": true
+		},
+		{
+			"name": "reduced-gap",
+			"label": "Reduced Gap"
+		}
 	],
 	"editorStyle": "file:./css/editor.css",
 	"style": "file:./css/style.css"

@@ -11,7 +11,7 @@
 
 $acf_block = new Impulse\ACF_Block( $block, $wp_block, $context );
 
-$is_style_full_width = 'is-style-full-width' === $wp_block->attributes['className'] ?? '';
+$is_style_full_width = ! empty( $wp_block->attributes['className'] ) && 'is-style-full-width' === $wp_block->attributes['className'] ?? '';
 
 // Set block classes.
 $block_classes  = 'acf-block block-wide-media';
@@ -29,13 +29,14 @@ $block_classes .= $acf_block->get_settings_classes( true );
 		get_component(
 			'media',
 			array(
-				'media_type' => get_field( 'media_type' ),
-				'image'      => get_field( 'image' ),
-				'image_size' => '21x9-lg',
-				'caption'    => get_field( 'caption' ),
-				'video_type' => get_field( 'video_type' ),
-				'video'      => get_field( 'video' ),
-				'slider'     => get_field( 'slider' ),
+				'media_type'   => get_field( 'media_type' ),
+				'image'        => get_field( 'image' ),
+				'image_size'   => '21x9-lg',
+				'caption'      => get_field( 'caption' ),
+				'video_source' => get_field( 'video_source' ),
+				'video_type'   => get_field( 'video_type' ),
+				'video'        => get_field( 'video' ),
+				'slider'       => get_field( 'slider' ),
 			)
 		);
 		?>

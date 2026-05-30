@@ -53,13 +53,11 @@ $footer_copyright  = str_replace( '{year}', gmdate( 'Y' ), $footer_copyright );
 								<a class="main-footer__contact" href="mailto:<?= esc_attr( $footer_email ); ?>"><span class="icon-email"></span><?= esc_html( $footer_email ); ?></a>
 							<?php endif; ?>
 						</div>
-						<div class="main-footer__socials">
-							<?php foreach ( $footer_socials as $social ) : ?>
-								<a href="<?= esc_url( $social['url'] ); ?>" class="main-footer__social" target="_blank" rel="noopener"  aria-label="<?= esc_attr( $social['title'] ); ?>">
-									<span class='icon-<?= esc_attr( $social['icon'] ); ?>'></span>
-								</a>
-							<?php endforeach; ?>
-						</div>
+						<?php if ( $footer_socials ) : ?>
+							<div class="main-footer__socials">
+								<?php get_component( 'social-links', array( 'links' => $footer_socials ) ); ?>
+							</div>
+						<?php endif; ?>
 					</div>
 					<div class="main-footer__nav-box">
 						<?php

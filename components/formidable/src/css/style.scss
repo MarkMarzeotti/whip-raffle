@@ -1,0 +1,127 @@
+@use "helpers/init" as *;
+
+.frm_forms {
+	form {
+		.frm_form_fields {
+			> fieldset {
+				margin: 0;
+				padding: 0;
+				border: 0;
+			}
+
+			.frm_fields_container {
+				grid-gap: 0 $spacing-sm;
+			}
+
+			.frm_form_field {
+				margin-bottom: $spacing-sm;
+
+				&:has(.frm_submit) {
+					margin-bottom: 0;
+				}
+
+				.frm_primary_label {
+					--label-padding: #{0 0 $spacing-2xs 0};
+					--label-color: var(--text-body);
+					--required-color: var(--text-warning);
+					--required-weight: 600;
+
+					@include action-form-label(false);
+				}
+
+				input[type="text"],
+				input[type="email"],
+				input[type="number"],
+				input[type="tel"],
+				textarea,
+				select {
+					@include form-input;
+				}
+
+				select {
+					position: relative;
+					height: $form-height;
+					padding-right: $spacing-lg;
+					background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M12.0001 14.95L3.81862 6.63867L2.39331 8.04171L12.0001 17.801L21.6068 8.04171L20.1815 6.63867L12.0001 14.95Z' fill='%2381828E'/%3E%3C/svg%3E%0A");
+					background-repeat: no-repeat;
+					background-position: right $spacing-xs center;
+					background-size: 20px 20px;
+
+					option {
+						color: var(--text-body);
+
+						[data-theme="dark"] & {
+							color: $text-body-white;
+							background-color: var(--general-form-field-bg);
+						}
+					}
+
+					&::-ms-expand {
+						display: none; // Hide the default dropdown arrow in IE
+					}
+
+					&[aria-invalid="true"] {
+						background-color: var(--general-bg) !important;
+					}
+
+					&[multiple] {
+						height: auto;
+					}
+				}
+
+				.frm_checkbox {
+					label {
+						@include action-form-input(false);
+						display: flex;
+						align-items: center;
+
+						@include hover {
+							--line: var(--text-link);
+						}
+
+						input[type="checkbox"] {
+							width: r(17);
+							height: r(17);
+							min-width: r(17);
+							margin-right: $spacing-2xs;
+							border: 1px solid var(--general-line);
+							border-radius: 0;
+							background-color: var(--general-form-field-bg);
+							transition: background-color 0.3s ease, border-color 0.3s ease;
+
+							&:not([type="file"]):not([type="range"]):not([readonly]) {
+								@include hover {
+									--border-color: var(--general-action);
+									color: var(--text-body);
+									border-color: var(--general-action);
+									background-color: var(--general-box-bg);
+									box-shadow: none !important;
+								}
+
+								&:checked {
+									--border-color-active: var(--general-action);
+									background-color: var(--general-action) !important;
+								}
+							}
+						}
+					}
+				}
+
+				.frm_submit {
+					.frm_button_submit {
+						@include btn-primary();
+						margin-top: $spacing-2xs;
+						margin-bottom: 0;
+						padding-block: rv(10, 17);
+						padding-inline: calc(#{$spacing-sm} - 1px);
+						box-shadow: none;
+					}
+				}
+
+				.frm_error {
+					color: var(--text-body);
+				}
+			}
+		}
+	}
+}

@@ -1,15 +1,23 @@
 {
 	"title": "Wide Media",
 	"name": "wide-media",
-	"description": "",
+	"description": "Wide-format media display. Default or full-width edge-to-edge. Supports images, video, and sliders.",
 	"icon": "cover-image",
 	"category": "media",
 	"apiVersion": 2,
-	"keywords": [],
+	"keywords": [
+		"wide media",
+		"full width image",
+		"wide video",
+		"hero media",
+		"banner media"
+	],
 	"acf": {
 		"mode": "auto",
 		"renderTemplate": "../block.php",
-		"postTypes": ["page"]
+		"postTypes": [
+			"page"
+		]
 	},
 	"supports": {
 		"align": false,
@@ -19,7 +27,10 @@
 		"multiple": true,
 		"theme": true,
 		"spacing": {
-			"padding": ["top", "bottom"]
+			"padding": [
+				"top",
+				"bottom"
+			]
 		}
 	},
 	"styles": [

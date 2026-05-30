@@ -1,11 +1,16 @@
 {
 	"title": "CTA Card (Link)",
 	"name": "cta-card-link",
-	"description": "",
+	"description": "Fully clickable card where the entire surface is a single link. Background image with text overlay.",
 	"icon": "align-wide",
 	"category": "media",
 	"apiVersion": 2,
-	"keywords": [],
+	"keywords": [
+		"cta card",
+		"link card",
+		"clickable card",
+		"promo card"
+	],
 	"parent": [
 		"acf/cta-cards"
 	],

@@ -21,13 +21,14 @@ $block_classes .= $acf_block->get_settings_classes( true );
 	get_component(
 		'media',
 		array(
-			'media_type' => get_field( 'media_type' ),
-			'image'      => get_field( 'image' ),
-			'caption'    => get_field( 'caption' ),
-			'video_type' => get_field( 'video_type' ),
-			'video'      => get_field( 'video' ),
-			'slider'     => get_field( 'slider' ),
-			'is_preview' => $acf_block->is_preview,
+			'media_type'   => get_field( 'media_type' ),
+			'image'        => get_field( 'image' ),
+			'caption'      => get_field( 'caption' ),
+			'video_type'   => get_field( 'video_type' ),
+			'video_source' => get_field( 'video_source' ),
+			'video'        => get_field( 'video' ),
+			'slider'       => get_field( 'slider' ),
+			'is_preview'   => $acf_block->is_preview,
 		)
 	);
 	?>

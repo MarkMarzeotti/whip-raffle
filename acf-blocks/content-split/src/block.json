@@ -1,11 +1,16 @@
 {
 	"title": "Content Split",
 	"name": "content-split",
-	"description": "",
+	"description": "Two text columns with an overline label. Often used for pairing a heading with supporting body copy side by side.",
 	"icon": "columns",
 	"category": "text",
 	"apiVersion": 2,
-	"keywords": [],
+	"keywords": [
+		"split",
+		"two column",
+		"text columns",
+		"content columns"
+	],
 	"acf": {
 		"mode": "preview",
 		"renderTemplate": "../block.php",
@@ -19,7 +24,10 @@
 		"multiple": true,
 		"theme": true,
 		"innerBlockLimit": {
-			"blocks": { "acf/supertext": 1, "acf/content": 2 }
+			"blocks": {
+				"acf/supertext": 1,
+				"acf/content": 2
+			}
 		},
 		"spacing": {
 			"padding": [
@@ -31,10 +39,20 @@
 	"attributes": {},
 	"example": {},
 	"styles": [
-        { "name": "center", "label": "Center", "isDefault": true },
-        { "name": "narrow-left", "label": "Narrow Left" },
-		{ "name": "narrow-right", "label": "Narrow Right" }
-    ],
+		{
+			"name": "center",
+			"label": "Center",
+			"isDefault": true
+		},
+		{
+			"name": "narrow-left",
+			"label": "Narrow Left"
+		},
+		{
+			"name": "narrow-right",
+			"label": "Narrow Right"
+		}
+	],
 	"editorStyle": "file:./css/editor.css",
 	"style": "file:./css/style.css"
 }

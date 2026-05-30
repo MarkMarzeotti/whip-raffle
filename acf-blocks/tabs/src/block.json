@@ -1,11 +1,17 @@
 {
 	"title": "Tabs",
 	"name": "tabs",
-	"description": "",
+	"description": "Tabbed or accordion container. Displays as horizontal tabs, vertical tabs, or accordion on desktop.",
 	"icon": "menu-alt3",
 	"category": "text",
 	"apiVersion": 2,
-	"keywords": ["accordion"],
+	"keywords": [
+		"tabs",
+		"accordion",
+		"tabbed content",
+		"switchable",
+		"toggle sections"
+	],
 	"acf": {
 		"mode": "preview",
 		"renderTemplate": "../block.php",
@@ -20,7 +26,10 @@
 		"multiple": true,
 		"theme": true,
 		"spacing": {
-			"padding": ["top", "bottom"]
+			"padding": [
+				"top",
+				"bottom"
+			]
 		}
 	},
 	"attributes": {},

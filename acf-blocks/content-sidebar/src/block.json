@@ -1,15 +1,23 @@
 {
 	"title": "Content & Sidebar",
 	"name": "content-sidebar",
-	"description": "",
+	"description": "Main content area with an adjacent sidebar. Sidebar can be made sticky on scroll.",
 	"icon": "align-pull-right",
 	"category": "media",
 	"apiVersion": 2,
-	"keywords": [],
+	"keywords": [
+		"sidebar",
+		"aside",
+		"three column",
+		"content sidebar",
+		"sticky sidebar"
+	],
 	"acf": {
 		"mode": "preview",
 		"renderTemplate": "../block.php",
-		"postTypes": ["page"]
+		"postTypes": [
+			"page"
+		]
 	},
 	"supports": {
 		"align": false,
@@ -19,10 +27,17 @@
 		"multiple": true,
 		"theme": true,
 		"innerBlockLimit": {
-			"blocks": { "acf/supertext": 1, "acf/content": 1, "acf/sidebar": 1 }
+			"blocks": {
+				"acf/supertext": 1,
+				"acf/content": 1,
+				"acf/sidebar": 1
+			}
 		},
 		"spacing": {
-			"padding": ["top", "bottom"]
+			"padding": [
+				"top",
+				"bottom"
+			]
 		}
 	},
 	"attributes": {},

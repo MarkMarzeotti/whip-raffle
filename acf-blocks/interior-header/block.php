@@ -12,6 +12,7 @@
 $acf_block       = new Impulse\ACF_Block( $block, $wp_block, $context );
 $show_breadcrumb = get_field( 'show_breadcrumb' );
 $image           = get_field( 'image' );
+$video_source    = get_field( 'video_source' );
 $video           = get_field( 'video' );
 $media_type      = ! empty( $video ) ? 'video' : 'image';
 
@@ -87,12 +88,13 @@ $block_classes .= ! empty( $image ) ? ' block-interior-header--has-media' : '';
 			get_component(
 				'media',
 				array(
-					'image_size' => '16x9-lg',
-					'media_type' => $media_type,
-					'image'      => $image,
-					'video_type' => 'lightbox',
-					'video'      => $video,
-					'is_preview' => $acf_block->is_preview,
+					'image_size'   => '16x9-lg',
+					'media_type'   => $media_type,
+					'image'        => $image,
+					'video_type'   => 'lightbox',
+					'video_source' => $video_source,
+					'video'        => $video,
+					'is_preview'   => $acf_block->is_preview,
 				)
 			);
 			?>

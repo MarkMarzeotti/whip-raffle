@@ -1,11 +1,17 @@
 {
 	"title": "Content Card",
 	"name": "content-card",
-	"description": "",
+	"description": "A single card in a grid. Supports icon, image, or video as the visual element above text content.",
 	"icon": "welcome-add-page",
 	"category": "media",
 	"apiVersion": 2,
-	"keywords": [],
+	"keywords": [
+		"card",
+		"feature",
+		"icon",
+		"service",
+		"info"
+	],
 	"acf": {
 		"mode": "preview",
 		"renderTemplate": "../block.php",

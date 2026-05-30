@@ -34,7 +34,8 @@ class Tools_Registry {
 	 * Constructor
 	 */
 	private function __construct() {
-		add_action( 'abilities_api_init', array( $this, 'register_abilities' ) );
+		add_action( 'wp_abilities_api_categories_init', array( $this, 'register_categories' ) );
+		add_action( 'wp_abilities_api_init', array( $this, 'register_abilities' ) );
 		add_action( 'init', array( $this, 'discover_tools' ) );
 	}
 
@@ -107,6 +108,25 @@ class Tools_Registry {
 	}
 
 	/**
+	 * Register ability categories (called on wp_abilities_api_categories_init)
+	 *
+	 * @return void
+	 */
+	public function register_categories() {
+		if ( ! function_exists( 'wp_register_ability_category' ) ) {
+			return;
+		}
+
+		wp_register_ability_category(
+			'content-management',
+			array(
+				'label'       => __( 'Content Management', 'impulse-wp' ),
+				'description' => __( 'Abilities for managing and organizing content.', 'impulse-wp' ),
+			)
+		);
+	}
+
+	/**
 	 * Register all tools with WordPress abilities API (called once on abilities_api_init)
 	 *
 	 * @return void
@@ -117,7 +137,7 @@ class Tools_Registry {
 		}
 
 		foreach ( $this->registered_tools as $tool_name => $schema ) {
-			wp_register_ability( $tool_name, $schema );
+			$data = wp_register_ability( $tool_name, $schema );
 		}
 	}
 

@@ -4,9 +4,9 @@
 	display: flex;
 	flex-wrap: wrap;
 	row-gap: $spacing-xs;
+	column-gap: $spacing-sm;
 	align-items: center;
 	margin-bottom: $spacing-margin-bottom-buttons;
-	column-gap: $spacing-sm;
 
 	&.alignright {
 		justify-content: flex-end;

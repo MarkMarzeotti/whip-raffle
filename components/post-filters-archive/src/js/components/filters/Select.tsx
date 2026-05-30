@@ -46,7 +46,7 @@ const Select = ({ taxonomy }: IProps) => {
 
 	const [value, setValue] = React.useState(initialValue);
 
-	const prevValue = React.useRef(options[0].value);
+	const prevValue = React.useRef(initialValue.value);
 	const handleOnChange = (newValue: SingleValue<ISelectOption> | MultiValue<ISelectOption>) => {
 		const option = newValue as SingleValue<ISelectOption>;
 		if (option && prevValue.current !== option.value && selectTaxTerm) {
@@ -67,9 +67,16 @@ const Select = ({ taxonomy }: IProps) => {
 
 	// When filters are reset, set our value back to the first option.
 	React.useEffect(() => {
-		if ('undefined' === typeof selectedTax[taxonomy.name]) {
-			setValue(options[0]);
-			prevValue.current = options[0].value;
+		const currentTaxValue = selectedTax[taxonomy.name];
+		const expectedValue =
+			currentTaxValue !== undefined
+				? String(Array.isArray(currentTaxValue) ? currentTaxValue[0] : currentTaxValue)
+				: '';
+
+		if (value.value !== expectedValue) {
+			const newOption = options.find((opt) => opt.value === expectedValue) || options[0];
+			setValue(newOption);
+			prevValue.current = newOption.value;
 		}
 	}, [selectedTax]);
 

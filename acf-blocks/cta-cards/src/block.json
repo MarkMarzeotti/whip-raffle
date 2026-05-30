@@ -1,15 +1,22 @@
 {
 	"title": "CTA Cards",
 	"name": "cta-cards",
-	"description": "",
+	"description": "Grid of promotional cards for CTAs or navigation. 2–3 column layouts.",
 	"icon": "screenoptions",
 	"category": "media",
 	"apiVersion": 2,
-	"keywords": [],
+	"keywords": [
+		"cta cards",
+		"promo grid",
+		"action cards",
+		"card grid"
+	],
 	"acf": {
 		"mode": "preview",
 		"renderTemplate": "../block.php",
-		"postTypes": ["page"]
+		"postTypes": [
+			"page"
+		]
 	},
 	"supports": {
 		"align": false,
@@ -17,18 +24,22 @@
 		"alignContent": false,
 		"alignText": false,
 		"multiple": true,
-		"theme": false,
+		"theme": true,
 		"spacing": {
-			"padding": [
-				"top",
-				"bottom"
-			]
+			"padding": ["top", "bottom"]
 		}
 	},
 	"attributes": {},
 	"styles": [
-		{ "name": "two-columns", "label": "2 Columns", "isDefault": true },
-		{ "name": "three-columns", "label": "3 Columns" }
+		{
+			"name": "two-columns",
+			"label": "2 Columns",
+			"isDefault": true
+		},
+		{
+			"name": "three-columns",
+			"label": "3 Columns"
+		}
 	],
 	"example": {
 		"attributes": {

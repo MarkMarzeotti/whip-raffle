@@ -1,11 +1,16 @@
 {
 	"title": "Tab",
 	"name": "tab",
-	"description": "",
+	"description": "Single tab or accordion panel with a title. Content area accepts rich text and media.",
 	"icon": "minus",
 	"category": "text",
 	"apiVersion": 2,
-	"keywords": [],
+	"keywords": [
+		"tab",
+		"accordion item",
+		"panel",
+		"section"
+	],
 	"parent": [
 		"acf/tabs",
 		"acf/accordion"

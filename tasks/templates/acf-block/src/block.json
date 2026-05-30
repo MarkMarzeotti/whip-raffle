@@ -7,7 +7,7 @@
 	"apiVersion": 2,
 	"keywords": [],
 	"acf": {
-		"mode": "preview",
+		"mode": "<% if (innerBlocks) { %>preview<% } else { %>auto<% } %>",
 		"renderTemplate": "../block.php",
 		"postTypes": []
 	},
@@ -17,12 +17,9 @@
 		"alignContent": false,
 		"alignText": false,
 		"multiple": true,
-		"theme": false,
+		"theme": true,
 		"spacing": {
-			"padding": [
-				"top",
-				"bottom"
-			]
+			"padding": ["top", "bottom"]
 		}
 	},
 	"attributes": {},

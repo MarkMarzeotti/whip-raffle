@@ -29,12 +29,7 @@ function imp_theme_scripts() {
 	// You may need to remove this if a plugin depends on it.
 	wp_dequeue_script( 'jquery' );
 
-	wp_enqueue_style(
-		'impulse',
-		get_stylesheet_directory_uri() . '/dist/css/main/style.css',
-		array(),
-		filemtime( get_stylesheet_directory() . '/dist/css/main/style.css' )
-	);
+	imp_enqueue_theme_style( 'impulse', '/dist/css/main/style.css' );
 
 	wp_enqueue_script(
 		'impulse',
@@ -50,12 +45,7 @@ function imp_theme_scripts() {
 		imp_get_grid_breakpoints(),
 	);
 
-	wp_enqueue_style(
-		'imp-icons',
-		get_stylesheet_directory_uri() . '/dist/css/iconfont/style.css',
-		array(),
-		filemtime( get_stylesheet_directory() . '/dist/css/iconfont/style.css' )
-	);
+	imp_enqueue_theme_style( 'imp-icons', '/dist/css/iconfont/style.css' );
 
 	if ( is_post_type_archive( 'module' ) ) {
 		wp_enqueue_script(
@@ -66,12 +56,7 @@ function imp_theme_scripts() {
 			true
 		);
 
-		wp_enqueue_style(
-			'dib-module-library',
-			get_stylesheet_directory_uri() . '/dist/css/module-library/style.css',
-			array( 'impulse' ),
-			filemtime( get_stylesheet_directory() . '/dist/css/module-library/style.css' )
-		);
+		imp_enqueue_theme_style( 'dib-module-library', '/dist/css/module-library/style.css', array( 'impulse' ) );
 	}
 
 	wp_register_script(
@@ -89,20 +74,8 @@ function imp_theme_scripts() {
 		'8.0',
 	);
 
-	wp_register_style(
-		'imp-forms',
-		get_stylesheet_directory_uri() . '/dist/css/forms/style.css',
-		array(),
-		filemtime( get_stylesheet_directory() . '/dist/css/forms/style.css' )
-	);
-
 	if ( is_admin_bar_showing() ) {
-		wp_enqueue_style(
-			'imp-admin-bar',
-			get_stylesheet_directory_uri() . '/dist/css/admin-bar/style.css',
-			array(),
-			filemtime( get_stylesheet_directory() . '/dist/css/admin-bar/style.css' ),
-		);
+		imp_enqueue_theme_style( 'imp-admin-bar', '/dist/css/admin-bar/style.css' );
 	}
 
 	wp_register_script(
@@ -149,19 +122,9 @@ function imp_admin_scripts() {
 	// Remove global styles CSS like font-size so we can use it only as a class.
 	wp_dequeue_style( 'global-styles-css-custom-properties' );
 
-	wp_enqueue_style(
-		'imp-admin-styles',
-		get_stylesheet_directory_uri() . '/dist/css/admin/style.css',
-		array(),
-		filemtime( get_stylesheet_directory() . '/dist/css/admin/style.css' )
-	);
+	imp_enqueue_theme_style( 'imp-admin-styles', '/dist/css/admin/style.css' );
 
-	wp_enqueue_style(
-		'imp-admin-bar',
-		get_stylesheet_directory_uri() . '/dist/css/admin-bar/style.css',
-		array(),
-		filemtime( get_stylesheet_directory() . '/dist/css/admin-bar/style.css' ),
-	);
+	imp_enqueue_theme_style( 'imp-admin-bar', '/dist/css/admin-bar/style.css' );
 }
 
 add_action( 'admin_enqueue_scripts', 'imp_admin_scripts' );
@@ -181,19 +144,9 @@ function imp_block_editor_assets() {
 	wp_enqueue_style( 'acf-input' );
 	wp_enqueue_style( 'acf-pro-input' );
 
-	wp_enqueue_style(
-		'impulse',
-		get_stylesheet_directory_uri() . '/dist/css/block-editor/style.css',
-		array( 'wp-edit-blocks' ),
-		filemtime( get_stylesheet_directory() . '/dist/css/block-editor/style.css' )
-	);
+	imp_enqueue_theme_style( 'impulse', '/dist/css/block-editor/style.css', array( 'wp-edit-blocks' ) );
 
-	wp_enqueue_style(
-		'imp-icons',
-		get_stylesheet_directory_uri() . '/dist/css/iconfont/style.css',
-		array( 'wp-edit-blocks' ),
-		filemtime( get_stylesheet_directory() . '/dist/css/iconfont/style.css' )
-	);
+	imp_enqueue_theme_style( 'imp-icons', '/dist/css/iconfont/style.css', array( 'wp-edit-blocks' ) );
 
 	wp_enqueue_script(
 		'imp-block-editor',
@@ -222,17 +175,20 @@ function imp_block_editor_assets() {
 	);
 
 	wp_register_style(
-		'imp-forms',
-		get_stylesheet_directory_uri() . '/dist/css/forms/style.css',
-		array(),
-		filemtime( get_stylesheet_directory() . '/dist/css/forms/style.css' )
-	);
-
-	wp_register_style(
 		'swiperjs',
 		get_stylesheet_directory_uri() . '/assets/vendor/swiperjs/swiper-bundle.min.css',
 		array(),
 		'8.0',
+	);
+
+	// phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+	wp_register_script(
+		'hubspot-forms',
+		'//js.hsforms.net/forms/v2.js?pre=1',
+		array(),
+		// phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+		null,
+		true
 	);
 
 	$pattern_cats_registry = WP_Block_Pattern_Categories_Registry::get_instance();

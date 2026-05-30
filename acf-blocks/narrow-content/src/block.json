@@ -1,15 +1,23 @@
 {
 	"title": "Narrow Content",
 	"name": "narrow-content",
-	"description": "",
+	"description": "Centered narrow-width text area. Use for focused reading sections like long-form copy or legal text.",
 	"icon": "format-aside",
 	"category": "text",
 	"apiVersion": 2,
-	"keywords": [],
+	"keywords": [
+		"narrow",
+		"centered",
+		"text",
+		"content",
+		"focused"
+	],
 	"acf": {
 		"mode": "preview",
 		"renderTemplate": "../block.php",
-		"postTypes": ["page"]
+		"postTypes": [
+			"page"
+		]
 	},
 	"supports": {
 		"align": false,

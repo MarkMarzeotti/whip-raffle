@@ -10,7 +10,7 @@
  */
 
 $acf_block = new Impulse\ACF_Block( $block, $wp_block, $context );
-
+<% if (innerBlocks) { %>
 // InnerBlocks templating.
 $allowed_blocks = get_allowed_content_blocks();
 
@@ -22,17 +22,27 @@ $template = array(
 		),
 	),
 );
-
+<% } else { %><% } %>
 // Set block classes.
-$block_classes  = 'acf-block block-<%= name %>';
-$block_classes .= $acf_block->get_settings_classes( true );
+<% if (topLevel) { %>$block_classes  = 'acf-block block-<%= name %>';
+<% } else { %>$block_classes  = 'block-<%= name %>';
+<% } %>$block_classes .= $acf_block->get_settings_classes( true );
 ?>
-
-<section class="<?= esc_attr( $block_classes ); ?>" id="<?= esc_attr( $acf_block->get_id() ); ?>">
-	<div class="container">
-		<InnerBlocks
+<% if (topLevel) { %>
+<section class="<?= esc_attr( $block_classes ); ?>" id="<?= esc_attr( $acf_block->get_id() ); ?>" data-theme="<?= esc_attr( $acf_block->get_theme() ); ?>">
+	<div class="container<% if (innerBlocks) { %> cms<% } %>">
+<% if (innerBlocks) { %>		<InnerBlocks
 			template="<?= esc_attr( $acf_block->format_template( $template ) ); ?>"
 			allowedBlocks="<?= esc_attr( wp_json_encode( $allowed_blocks ) ); ?>"
 		/>
-	</div>
+<% } %>	</div>
 </section>
+<% } else { %>
+<div class="<?= esc_attr( $block_classes ); ?>" id="<?= esc_attr( $acf_block->get_id() ); ?>">
+<% if (innerBlocks) { %>	<InnerBlocks
+		template="<?= esc_attr( $acf_block->format_template( $template ) ); ?>"
+		allowedBlocks="<?= esc_attr( wp_json_encode( $allowed_blocks ) ); ?>"
+		templateLock="false"
+	/>
+<% } %></div>
+<% } %>

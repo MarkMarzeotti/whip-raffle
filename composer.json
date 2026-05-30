@@ -11,13 +11,18 @@
 	},
     "config": {
         "allow-plugins": {
-            "dealerdirect/phpcodesniffer-composer-installer": true
-        }
+			"dealerdirect/phpcodesniffer-composer-installer": true,
+			"automattic/jetpack-autoloader": true
+		}
     },
 	"repositories": [
 		{
 			"type": "vcs",
 			"url": "https://github.com/digitalimpulse/coding-standards"
 		}
-	]
+	],
+	"require": {
+		"wordpress/mcp-adapter": "^0.4.1",
+		"automattic/jetpack-autoloader": "^5.0"
+	}
 }

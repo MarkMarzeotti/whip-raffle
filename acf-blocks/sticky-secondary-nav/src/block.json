@@ -1,11 +1,17 @@
 {
 	"title": "Sticky Secondary Nav",
 	"name": "sticky-secondary-nav",
-	"description": "",
+	"description": "Sticky in-page jump-to navigation with anchor links. Collapses to a dropdown on mobile. One per page.",
 	"icon": "menu",
 	"category": "text",
 	"apiVersion": 2,
-	"keywords": [],
+	"keywords": [
+		"sticky nav",
+		"secondary nav",
+		"anchor links",
+		"jump to",
+		"table of contents"
+	],
 	"acf": {
 		"mode": "auto",
 		"renderTemplate": "../block.php",

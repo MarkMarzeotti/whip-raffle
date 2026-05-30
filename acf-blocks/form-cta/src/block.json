@@ -1,15 +1,24 @@
 {
 	"title": "Form CTA",
 	"name": "form-cta",
-	"description": "",
+	"description": "Pairs marketing copy with an embedded HubSpot or Formidable form. Use for lead gen and contact sections.",
 	"icon": "feedback",
 	"category": "text",
 	"apiVersion": 2,
-	"keywords": [],
+	"keywords": [
+		"form",
+		"contact",
+		"hubspot",
+		"formidable",
+		"lead gen",
+		"signup"
+	],
 	"acf": {
 		"mode": "preview",
 		"renderTemplate": "../block.php",
-		"postTypes": ["page"]
+		"postTypes": [
+			"page"
+		]
 	},
 	"supports": {
 		"align": false,
@@ -32,13 +41,16 @@
 		}
 	},
 	"styles": [
-		{ "name": "two-columns", "label": "2 Columns", "isDefault": true },
-        { "name": "one-column", "label": "1 Column" }
-	],
-	"script": [
-		"file:./js/script.ts",
-		"hubspot-forms"
+		{
+			"name": "two-columns",
+			"label": "2 Columns",
+			"isDefault": true
+		},
+		{
+			"name": "one-column",
+			"label": "1 Column"
+		}
 	],
 	"editorStyle": "file:./css/editor.css",
-	"style": ["file:./css/style.css", "imp-forms"]
+	"style": ["file:./css/style.css"]
 }

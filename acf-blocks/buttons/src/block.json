@@ -1,35 +1,41 @@
 {
-    "title": "Buttons",
-    "name": "buttons",
-    "description" : "",
-    "icon": "button",
-    "category": "text",
-    "apiVersion": 2,
-    "keywords": [],
-    "acf": {
-        "mode": "auto",
-        "renderTemplate": "../block.php",
+	"title": "Buttons",
+	"name": "buttons",
+	"description": "One or more styled CTA buttons. Use for primary/secondary/tertiary actions within a section.",
+	"icon": "button",
+	"category": "text",
+	"apiVersion": 2,
+	"keywords": [
+		"buttons",
+		"cta",
+		"links",
+		"actions",
+		"call to action"
+	],
+	"acf": {
+		"mode": "auto",
+		"renderTemplate": "../block.php",
 		"postTypes": []
-    },
-    "supports": {
-        "align": true,
-        "anchor": true,
-        "alignContent": false,
-        "alignText": false,
-        "multiple": true,
-        "spacing": {
-            "padding": [
-                "top",
-                "bottom"
-            ]
-        }
-    },
-    "attributes": {},
-    "example": {
-        "attributes": {
-            "data": {}
-        }
-    },
-    "editorStyle": "file:./css/editor.css",
-    "style": "file:./css/style.css"
+	},
+	"supports": {
+		"align": true,
+		"anchor": true,
+		"alignContent": false,
+		"alignText": false,
+		"multiple": true,
+		"spacing": {
+			"padding": [
+				"top",
+				"bottom"
+			]
+		}
+	},
+	"attributes": {},
+	"example": {
+		"attributes": {
+			"data": {}
+		}
+	},
+	"editorStyle": "file:./css/editor.css",
+	"style": "file:./css/style.css"
 }

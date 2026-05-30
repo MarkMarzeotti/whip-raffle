@@ -1,15 +1,22 @@
 {
 	"title": "Narrow CTA",
 	"name": "narrow-cta",
-	"description": "",
+	"description": "Compact call-to-action with text and a side image. Use for smaller inline promotions.",
 	"icon": "button",
 	"category": "media",
 	"apiVersion": 2,
-	"keywords": [],
+	"keywords": [
+		"narrow cta",
+		"compact cta",
+		"small banner",
+		"promo"
+	],
 	"acf": {
 		"mode": "preview",
 		"renderTemplate": "../block.php",
-		"postTypes": ["post"]
+		"postTypes": [
+			"post"
+		]
 	},
 	"supports": {
 		"align": false,

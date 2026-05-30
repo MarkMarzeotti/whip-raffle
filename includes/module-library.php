@@ -6,21 +6,6 @@
  */
 
 /**
- * Module post type redirect
- *
- * @return void
- */
-function imp_module_redirect() {
-	global $wp_query, $post;
-
-	if ( is_single() && 'module' === $post->post_type ) {
-		wp_safe_redirect( home_url() . '/module-library/?modules=' . $post->ID );
-	}
-}
-
-add_action( 'template_redirect', 'imp_module_redirect', PHP_INT_MAX );
-
-/**
  * Register module category meta
  *
  * @return void
@@ -70,13 +55,17 @@ function imp_register_module_category_meta() {
 add_action( 'init', 'imp_register_module_category_meta', 0 );
 
 /**
- * Add noindex, nofollow to module post type archive
+ * Add noindex, nofollow to single module views.
+ *
+ * Modules are only publicly viewable on local environments for previewing,
+ * but should never be indexed. Covers the core wp_robots filter as well as
+ * Yoast SEO and Rank Math, which replace WordPress's native robots output.
  *
  * @param array $robots Robots meta tag values.
  * @return array Modified robots meta tag values.
  */
-function imp_module_archive_noindex( $robots ) {
-	if ( is_post_type_archive( 'module' ) ) {
+function imp_module_single_noindex( $robots ) {
+	if ( is_singular( 'module' ) ) {
 		$robots = array(
 			'noindex'  => true,
 			'nofollow' => true,
@@ -85,7 +74,38 @@ function imp_module_archive_noindex( $robots ) {
 
 	return $robots;
 }
-add_filter( 'wp_robots', 'imp_module_archive_noindex', PHP_INT_MAX );
+add_filter( 'wp_robots', 'imp_module_single_noindex', PHP_INT_MAX );
+
+/**
+ * Force noindex/nofollow for single module views in Yoast SEO.
+ *
+ * @param string $robots The robots meta tag value.
+ * @return string
+ */
+function imp_module_yoast_robots( $robots ) {
+	if ( is_singular( 'module' ) ) {
+		return 'noindex,nofollow';
+	}
+
+	return $robots;
+}
+add_filter( 'wpseo_robots', 'imp_module_yoast_robots', PHP_INT_MAX );
+
+/**
+ * Force noindex/nofollow for single module views in Rank Math.
+ *
+ * @param array $robots Robots meta tag values.
+ * @return array
+ */
+function imp_module_rank_math_robots( $robots ) {
+	if ( is_singular( 'module' ) ) {
+		$robots['index']  = 'noindex';
+		$robots['follow'] = 'nofollow';
+	}
+
+	return $robots;
+}
+add_filter( 'rank_math/frontend/robots', 'imp_module_rank_math_robots', PHP_INT_MAX );
 
 
 /**

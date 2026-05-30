@@ -65,6 +65,30 @@
             "preview_size": "thumbnail"
         },
         {
+            "key": "field_69e2799077c46",
+            "label": "Video Source",
+            "name": "video_source",
+            "aria-label": "",
+            "type": "button_group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "hosted": "Youtube or Vimeo",
+                "file": "File"
+            },
+            "default_value": "hosted",
+            "return_format": "value",
+            "allow_null": 0,
+            "allow_in_bindings": 0,
+            "layout": "horizontal"
+        },
+        {
             "key": "field_68d2b32235d09",
             "label": "Video",
             "name": "video",
@@ -75,9 +99,9 @@
             "conditional_logic": [
                 [
                     {
-                        "field": "field_68d2b32235d03",
+                        "field": "field_69e2799077c46",
                         "operator": "==",
-                        "value": "video"
+                        "value": "hosted"
                     }
                 ]
             ],
@@ -89,6 +113,35 @@
             "default_value": "",
             "allow_in_bindings": 0,
             "placeholder": ""
+        },
+        {
+            "key": "field_69e279b477c47",
+            "label": "Video",
+            "name": "video",
+            "aria-label": "",
+            "type": "file",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_69e2799077c46",
+                        "operator": "==",
+                        "value": "file"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "url",
+            "library": "all",
+            "min_size": "",
+            "max_size": "",
+            "mime_types": "",
+            "allow_in_bindings": 0
         }
     ],
     "location": [
@@ -109,5 +162,8 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1759516601
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1776451230
 }

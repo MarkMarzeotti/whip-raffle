@@ -1,12 +1,20 @@
 {
 	"title": "Accordion",
 	"name": "accordion",
-	"description": "",
+	"description": "Collapsible FAQ-style content sections that expand/collapse on click. Nested inside a Content block.",
 	"icon": "menu-alt3",
 	"category": "text",
 	"apiVersion": 2,
-	"keywords": ["accordion", "tabs"],
-	"parent": ["acf/content"],
+	"keywords": [
+		"accordion",
+		"collapsible",
+		"expandable",
+		"faq",
+		"toggle"
+	],
+	"parent": [
+		"acf/content"
+	],
 	"acf": {
 		"mode": "preview",
 		"renderTemplate": "../block.php",
@@ -33,7 +41,13 @@
 			"data": {}
 		}
 	},
-	"script": ["acf-tabs-script"],
-	"editorStyle": ["acf-tabs-editor-style"],
-	"style": ["acf-tabs-style"]
+	"script": [
+		"acf-tabs-script"
+	],
+	"editorStyle": [
+		"acf-tabs-editor-style"
+	],
+	"style": [
+		"acf-tabs-style"
+	]
 }

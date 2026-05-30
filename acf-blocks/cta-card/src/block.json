@@ -1,11 +1,16 @@
 {
 	"title": "CTA Card",
 	"name": "cta-card",
-	"description": "",
+	"description": "Action-oriented card with image, text, and buttons. Use for promotional or navigational card grids. Use when more than one CTA button is needed within a card.",
 	"icon": "align-wide",
 	"category": "media",
 	"apiVersion": 2,
-	"keywords": [],
+	"keywords": [
+		"cta card",
+		"promo card",
+		"action card",
+		"feature card"
+	],
 	"parent": [
 		"acf/cta-cards"
 	],
@@ -15,7 +20,10 @@
 		"postTypes": []
 	},
 	"supports": {
-		"align": ["left", "center"],
+		"align": [
+			"left",
+			"center"
+		],
 		"anchor": true,
 		"alignContent": false,
 		"alignText": false,

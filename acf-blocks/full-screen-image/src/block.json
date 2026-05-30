@@ -1,15 +1,23 @@
 {
 	"title": "Full Screen Image",
 	"name": "full-screen-image",
-	"description": "",
+	"description": "Full-viewport hero with a background image and overlaid text. Use often for dramatic page openers or to break up a page with a bold visual statement.",
 	"icon": "align-full-width",
 	"category": "media",
 	"apiVersion": 2,
-	"keywords": [],
+	"keywords": [
+		"hero",
+		"full screen",
+		"banner",
+		"background image",
+		"jumbotron"
+	],
 	"acf": {
 		"mode": "preview",
 		"renderTemplate": "../block.php",
-		"postTypes": ["page"]
+		"postTypes": [
+			"page"
+		]
 	},
 	"supports": {
 		"align": [
@@ -30,10 +38,10 @@
 		}
 	},
 	"attributes": {
-        "align": {
-            "type": "string",
-            "default": "center"
-        }
+		"align": {
+			"type": "string",
+			"default": "center"
+		}
 	},
 	"example": {
 		"attributes": {

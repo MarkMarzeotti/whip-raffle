@@ -9,6 +9,8 @@ declare( strict_types = 1 );
 
 namespace Impulse\Abilities;
 
+use WP\MCP\Core\McpAdapter;
+
 /**
  * Main plugin class - proper singleton pattern
  */
@@ -24,6 +26,12 @@ class Server {
 	 * Constructor
 	 */
 	private function __construct() {
+		if ( ! class_exists( McpAdapter::class ) ) {
+			return;
+		}
+
+		McpAdapter::instance();
+
 		add_action( 'mcp_adapter_init', array( $this, 'setup_mcp_server' ) );
 	}
 
@@ -49,18 +57,20 @@ class Server {
 		$tool_names = Tools_Registry::get_instance()->get_registered_tools_names();
 
 		$adapter->create_server(
-			'impulse-abilities',
-			'impulse-abilities',
+			'demanddrive',
+			'impulse',
 			'mcp',
-			'Impulse Abilities',
-			'AI tools for the impulse theme',
-			'v1.0.0',
-			array( \WP\MCP\Transport\Http\RestTransport::class ),
+			'dD MCP Server',
+			'Enables abilities for the dD framework',
+			'v0.1.0',
+			array(
+				\WP\MCP\Transport\HttpTransport::class,
+			),
 			\WP\MCP\Infrastructure\ErrorHandling\ErrorLogMcpErrorHandler::class,
 			\WP\MCP\Infrastructure\Observability\NullMcpObservabilityHandler::class,
 			$tool_names,
 			array(),
-			array()
+			array(),
 		);
 	}
 }

@@ -100,14 +100,15 @@ function get_post_type_args( string $singular, string $plural = '', array $args 
  * @return void
  */
 function imp_module() {
+	$is_local = 'local' === wp_get_environment_type();
+
 	$args = get_post_type_args(
 		'Module',
 		'Module Library',
 		array(
-			'menu_icon'           => 'dashicons-editor-kitchensink',
-			'supports'            => array( 'title', 'thumbnail', 'editor', 'page-attributes', 'custom-fields' ),
-			'exclude_from_search' => true,
-			'has_archive'         => 'module-library',
+			'menu_icon' => 'dashicons-editor-kitchensink',
+			'supports'  => array( 'title', 'thumbnail', 'editor', 'page-attributes', 'custom-fields' ),
+			'public'    => $is_local,
 		)
 	);
 

@@ -43,7 +43,7 @@ if ( ! empty( $image ) ) {
 
 <div class="<?= esc_attr( $block_classes ); ?>" id="<?= esc_attr( $acf_block->get_id() ); ?>" data-theme="<?= esc_attr( $acf_block->get_theme() ); ?>">
 	<div class="block-narrow-cta__wrapper">
-		<div class="block-narrow-cta__content">
+		<div class="block-narrow-cta__content cms">
 			<InnerBlocks
 				template="<?= esc_attr( $acf_block->format_template( $template ) ); ?>"
 				allowedBlocks="<?= esc_attr( wp_json_encode( $allowed_blocks ) ); ?>"

@@ -1,14 +1,6 @@
+import './tasks/env.js';
+
 import gulp from 'gulp';
-import dotenv from 'dotenv';
-import yargs from 'yargs';
-import { hideBin } from 'yargs/helpers';
-
-dotenv.config();
-
-const argv = yargs(hideBin(process.argv)).argv;
-if (argv.prod) {
-	process.env.NODE_ENV = 'production';
-}
 
 import './tasks/clean.js';
 import './tasks/scripts.js';

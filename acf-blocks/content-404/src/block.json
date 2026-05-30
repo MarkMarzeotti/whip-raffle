@@ -1,35 +1,40 @@
 {
-    "title": "404 Content",
-    "name": "content-404",
-    "description" : "",
-    "icon": "warning",
-    "category": "embed",
-    "apiVersion": 2,
-    "keywords": [],
-    "acf": {
-        "mode": "preview",
-        "renderTemplate": "../block.php",
+	"title": "404 Content",
+	"name": "content-404",
+	"description": "Pre-configured error page layout with heading, message, and search bar for 404 pages.",
+	"icon": "warning",
+	"category": "embed",
+	"apiVersion": 2,
+	"keywords": [
+		"404",
+		"error",
+		"not found",
+		"missing page"
+	],
+	"acf": {
+		"mode": "preview",
+		"renderTemplate": "../block.php",
 		"postTypes": []
-    },
-    "supports": {
-        "align": false,
-        "anchor": true,
-        "alignContent": false,
-        "alignText": false,
-        "multiple": true,
-        "spacing": {
-            "padding": [
-                "top",
-                "bottom"
-            ]
-        }
-    },
-    "attributes": {},
-    "example": {
-        "attributes": {
-            "data": {}
-        }
-    },
-    "editorStyle": "file:./css/editor.css",
-    "style": "file:./css/style.css"
+	},
+	"supports": {
+		"align": false,
+		"anchor": true,
+		"alignContent": false,
+		"alignText": false,
+		"multiple": true,
+		"spacing": {
+			"padding": [
+				"top",
+				"bottom"
+			]
+		}
+	},
+	"attributes": {},
+	"example": {
+		"attributes": {
+			"data": {}
+		}
+	},
+	"editorStyle": "file:./css/editor.css",
+	"style": "file:./css/style.css"
 }

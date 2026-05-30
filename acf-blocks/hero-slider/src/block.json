@@ -1,0 +1,36 @@
+{
+	"title": "Hero Slider",
+	"name": "hero-slider",
+	"description": "",
+	"icon": "slides",
+	"category": "media",
+	"apiVersion": 2,
+	"keywords": [],
+	"acf": {
+		"mode": "preview",
+		"renderTemplate": "../block.php",
+		"postTypes": []
+	},
+	"supports": {
+		"align": false,
+		"anchor": true,
+		"alignContent": false,
+		"alignText": false,
+		"multiple": true,
+		"spacing": {
+			"padding": [
+				"top",
+				"bottom"
+			]
+		}
+	},
+	"attributes": {},
+	"example": {
+		"attributes": {
+			"data": {}
+		}
+	},
+	"script": ["swiper-bundle", "shortcodes", "file:./js/script.ts"],
+	"editorStyle": "file:./css/editor.css",
+	"style": ["swiper-bundle", "file:./css/style.css"]
+}

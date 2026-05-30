@@ -1,0 +1,26 @@
+@use "sass:meta";
+@use "helpers/init" as *;
+
+.editor-styles-wrapper {
+	@include meta.load-css("style");
+
+	.block-hero-slider {
+		.swiper-wrapper {
+			display: block;
+			transform: none !important;
+		}
+
+		.swiper-slide {
+			width: 100% !important;
+			margin-block-end: 2px;
+		}
+
+		.button-swiper {
+			display: none;
+		}
+
+		&__search {
+			animation: none;
+		}
+	}
+}

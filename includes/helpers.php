@@ -76,27 +76,39 @@ function get_primary_term( WP_Post|int $post, string $tax = 'category' ) {
 		$post = get_post( $post );
 	}
 
-	if ( function_exists( 'yoast_get_primary_term' ) ) {
+	$primary_id = false;
+	if ( class_exists( 'RankMath' ) || function_exists( 'rank_math' ) ) {
+		$primary_id = get_post_meta( $post->ID, 'rank_math_primary_' . $tax, true );
+	} elseif ( function_exists( 'yoast_get_primary_term' ) ) {
 		$primary_id = yoast_get_primary_term_id( $tax, $post );
+	}
+
+	// If we have a primary ID, get the term.
+	if ( $primary_id ) {
+		$term = get_term( $primary_id );
+
+		if ( 'category' === $tax && $term && ! is_wp_error( $term ) ) {
+			$default_category_id = (int) get_option( 'default_category' );
+			if ( $default_category_id === $term->term_id ) {
+				$primary_id = false;
+			}
+		}
 
 		if ( $primary_id ) {
-			$term = get_term( $primary_id );
-
-			if ( 'category' === $tax && $term && ! is_wp_error( $term ) ) {
-				$default_category_id = (int) get_option( 'default_category' );
-				if ( $default_category_id === $term->term_id ) {
-					$primary_id = false;
-				}
-			}
-
-			if ( $primary_id ) {
-				return $term;
-			}
+			return $term;
 		}
 	}
 
-	$terms = get_the_terms( $post, $tax );
+	// If not, check if we are using the Primary Term plugin and if it has a primary term set.
+	if ( function_exists( 'primary_term_get' ) ) {
+		$primary_term = primary_term_get( $post->ID, $tax );
+		if ( $primary_term ) {
+			return $primary_term;
+		}
+	}
 
+	// Fallback to first term assigned.
+	$terms = get_the_terms( $post, $tax );
 	if ( ! empty( $terms ) ) {
 		if ( 'category' === $tax ) {
 			$default_category_id = (int) get_option( 'default_category' );
@@ -382,4 +394,46 @@ function imp_get_placeholder_img( string $filename = '', string $aspect_ratio = 
 	}
 
 	return sprintf( '<img src="%s"%s alt="Placeholder image" />', esc_url( $image_url ), $style );
+}
+
+/**
+ * Enqueue a theme-local stylesheet with filemtime cache-busting and the
+ * filesystem path registered as style data.
+ *
+ * @param string   $handle        Style handle.
+ * @param string   $relative_path Path relative to the theme directory (e.g. '/dist/css/main/style.css').
+ * @param string[] $deps          Optional dependencies.
+ * @param string   $media         Optional media attribute.
+ */
+function imp_enqueue_theme_style( $handle, $relative_path, $deps = array(), $media = 'all' ) {
+	$file_path = get_stylesheet_directory() . $relative_path;
+	wp_enqueue_style(
+		$handle,
+		get_stylesheet_directory_uri() . $relative_path,
+		$deps,
+		filemtime( $file_path ),
+		$media
+	);
+	wp_style_add_data( $handle, 'path', $file_path );
+}
+
+/**
+ * Register (without enqueuing) a theme-local stylesheet with filemtime
+ * cache-busting and the filesystem path registered as style data.
+ *
+ * @param string   $handle        Style handle.
+ * @param string   $relative_path Path relative to the theme directory.
+ * @param string[] $deps          Optional dependencies.
+ * @param string   $media         Optional media attribute.
+ */
+function imp_register_theme_style( $handle, $relative_path, $deps = array(), $media = 'all' ) {
+	$file_path = get_stylesheet_directory() . $relative_path;
+	wp_register_style(
+		$handle,
+		get_stylesheet_directory_uri() . $relative_path,
+		$deps,
+		filemtime( $file_path ),
+		$media
+	);
+	wp_style_add_data( $handle, 'path', $file_path );
 }

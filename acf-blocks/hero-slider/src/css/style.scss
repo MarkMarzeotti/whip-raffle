@@ -1,0 +1,14 @@
+@use "helpers/init" as *;
+
+.block-hero-slider {
+	position: relative;
+
+	&__swiper {
+		position: relative;
+	}
+
+	&__search {
+		position: relative;
+		z-index: 10;
+	}
+}

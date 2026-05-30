@@ -1,0 +1,30 @@
+{
+	"title": "Promo Card",
+	"name": "promo-card",
+	"description": "",
+	"icon": "format-image",
+	"category": "layout",
+	"apiVersion": 2,
+	"keywords": [],
+	"parent": ["acf/promo-cards"],
+	"acf": {
+		"mode": "preview",
+		"renderTemplate": "../block.php",
+		"postTypes": []
+	},
+	"supports": {
+		"align": false,
+		"anchor": true,
+		"alignContent": false,
+		"alignText": false,
+		"multiple": true
+	},
+	"attributes": {},
+	"example": {
+		"attributes": {
+			"data": {}
+		}
+	},
+	"editorStyle": "file:./css/editor.css",
+	"style": "file:./css/style.css"
+}

@@ -1,6 +1,0 @@
----
-description: playwright test wordpress frontend
-alwaysApply: false
----
-
-- Use ./.env to grab site credentials

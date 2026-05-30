@@ -160,6 +160,24 @@ Initialized in `includes/setup.php::imp_theme_setup()`:
 - `Impulse\Component_Loader` - Auto-enqueues component assets
 - `Impulse\Post_Filters_Archive` - Handles post filtering functionality
 
+## Project: Whip Raffle
+
+A car raffle platform built on this WordPress theme. Sellers list their vehicle, the platform verifies it (collecting documentation electronically — similar to Bring a Trailer and Cars & Bids), and a raffle listing is published. Buyers purchase tickets for a chance to win the car.
+
+**Reference sites for UX/feature inspiration:**
+- https://bringatrailer.com/
+- https://carsandbids.com/
+
+**Primary user types:**
+- **Sellers** — submit a vehicle + documentation → platform reviews/verifies → raffle goes live
+- **Buyers** — browse active raffles → purchase tickets → enter the drawing → winner selected
+
+**Key flows to support:**
+1. Seller vehicle submission with electronic document collection
+2. Admin/platform verification and approval workflow
+3. Public raffle listing page (rich vehicle details, media gallery, ticket purchase UI)
+4. Ticket purchasing and winner selection
+
 ## Notes
 
 - ACF field groups must be synced to `acf-json/` directory

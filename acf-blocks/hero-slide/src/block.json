@@ -1,0 +1,30 @@
+{
+	"title": "Hero Slide",
+	"name": "hero-slide",
+	"description": "",
+	"icon": "format-image",
+	"category": "media",
+	"apiVersion": 2,
+	"keywords": [],
+	"parent": ["acf/hero-slider"],
+	"acf": {
+		"mode": "preview",
+		"renderTemplate": "../block.php",
+		"postTypes": []
+	},
+	"supports": {
+		"align": false,
+		"anchor": true,
+		"alignContent": false,
+		"alignText": false,
+		"multiple": true
+	},
+	"attributes": {},
+	"example": {
+		"attributes": {
+			"data": {}
+		}
+	},
+	"editorStyle": "file:./css/editor.css",
+	"style": "file:./css/style.css"
+}

@@ -12,7 +12,7 @@ Important instructions:
 2. Use the correct field keys and types from the ai-data.json
 3. Respect allowedInnerBlocks constraints when nesting blocks
 4. Use proper innerContent formatting for core blocks only (HTML for leaf blocks, null array for containers)
-6. Use the MCP tool `mcp__impulse-abilities__imp-gutenberg-post` to create the post
+6. Use the MCP tool `mcp__impulse__imp-gutenberg-post` to create the post
 
 Additional block mapping rules:
 - core/list: use innerContent instead of innerBlocks. View available styles in `block-editor/block-variations.ts`

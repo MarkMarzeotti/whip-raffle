@@ -1,0 +1,52 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(*)",
+      "Write(path:.claude/site-data/**)",
+      "mcp__impulse__imp-gutenberg-post",
+      "mcp__playwright__browser_evaluate",
+      "mcp__impulse__imp-media-import",
+      "mcp__playwright__browser_navigate",
+      "mcp__plugin_playwright_playwright__browser_navigate",
+      "mcp__playwright__browser_take_screenshot",
+      "mcp__playwright__browser_snapshot",
+      "mcp__playwright__browser_close",
+      "mcp__impulse__imp-acf-option",
+      "mcp__impulse__imp-menu",
+      "mcp__impulse__imp-site-settings"
+    ],
+    "deny": [],
+    "ask": [
+		"Bash(rm:*)",
+		"Bash(eval:*)",
+		"Bash(git push:*)",
+		"Bash(git reset:*)",
+		"Bash(git checkout -- :*)",
+		"Bash(git clean:*)",
+		"Bash(git branch -D:*)",
+		"Bash(git rebase:*)",
+		"Bash(chmod:*)",
+		"Bash(chown:*)",
+		"Bash(curl:*)",
+		"Bash(wget:*)",
+		"Bash(npm publish:*)",
+		"Bash(> :*)",
+		"Bash(dd:*)",
+		"Bash(drop :*)",
+		"Bash(truncate :*)",
+		"Bash(wp db :*)",
+		"Bash(mysql:*)",
+		"Bash(mv:*)",
+		"Bash(kill:*)",
+		"Bash(pkill:*)",
+		"Bash(ssh:*)",
+		"Bash(scp:*)"
+	]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "playwright",
+    "figma",
+    "impulse"
+  ]
+}

@@ -1,0 +1,13 @@
+@use "helpers/init" as *;
+
+.block-promo-cards {
+	&__grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 48px;
+
+		@include media-breakpoint-up(md) {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+}

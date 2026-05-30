@@ -1,6 +1,0 @@
----
-description: creating updating wordpress post page
-alwaysApply: false
----
-
-Refer to `CLAUDE.md` and `.claude/commands/content-import.md` for the instructions on how to create or update a post.

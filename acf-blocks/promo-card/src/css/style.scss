@@ -1,0 +1,92 @@
+@use "helpers/init" as *;
+
+.block-promo-card {
+	display: flex;
+	flex-direction: column;
+	gap: 30px;
+	justify-content: space-between;
+	padding: 59px 31px 40px 30px;
+
+	&.bg-one {
+		background-color: rgba(17, 18, 21, 0.03);
+	}
+
+	&.bg-two {
+		background-color: rgba(64, 95, 242, 0.05);
+	}
+
+	&.bg-primary {
+		background-color: #405ff2;
+
+		.find-cars {
+			color: #405ff2 !important;
+			background: #fff !important;
+		}
+	}
+
+	&.bg-black {
+		background-color: #07060c;
+
+		// InnerBlocks text on dark background
+		h1,
+		h2,
+		h3,
+		h4,
+		h5,
+		h6,
+		p {
+			color: #fff;
+		}
+	}
+
+	.content {
+		width: 100%;
+		max-width: 411px;
+		margin-block-end: 15px;
+
+		// Heading styles (replaces .title class lost on InnerBlocks)
+		h2,
+		h3 {
+			margin-block-end: 19px;
+			font-weight: 500;
+			font-size: 30px;
+			line-height: 1;
+		}
+
+		// Paragraph (replaces .sub class)
+		p {
+			margin-block-end: 40px;
+		}
+	}
+
+	.find-cars {
+		display: inline-flex;
+		gap: 9px;
+		align-items: center;
+		padding-block: 16px;
+		padding-inline: 30.5px;
+		color: #fff;
+		font-weight: 600;
+		font-size: 16px;
+		text-transform: capitalize;
+		text-decoration: none;
+		background: #405ff2;
+		transition: background-color 0.3s ease-in-out;
+
+		&:hover {
+			color: #fff;
+			background-color: #24272c;
+		}
+	}
+
+	.image {
+		img {
+			width: 120px;
+			transition: transform 0.3s ease-in-out;
+		}
+	}
+
+	&:hover .image img {
+		transform: scale(1.05);
+	}
+}

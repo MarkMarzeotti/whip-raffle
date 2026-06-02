@@ -1,0 +1,78 @@
+{
+  "_comment": "Curated styleguide layout for the recolor-theme skill. Handed to the content-import skill, which maps each entry to the real ACF block + field keys using dist/ai-data.json and sets the block's `theme` attribute. The goal is to exercise the theme's main components across all three themes (white / light / dark) so a recolor can be reviewed on real blocks. Keep it mostly text-based to avoid image dependencies; content-import fills any required fields it can. Edit freely to change coverage.",
+  "page_title": "Theme Styleguide",
+  "post_type": "page",
+  "post_status": "draft",
+  "sections": [
+    {
+      "block": "intro-copy",
+      "theme": "white",
+      "content": {
+        "supertext": "Styleguide",
+        "heading": "White theme — headings, body & links",
+        "copy": "Body copy on the white surface, with an inline link, so heading, body, and link contrast can be reviewed together."
+      }
+    },
+    {
+      "block": "buttons",
+      "theme": "white",
+      "content": {
+        "buttons": [
+          { "label": "Primary button", "style": "primary" },
+          { "label": "Secondary button", "style": "secondary" },
+          { "label": "Tertiary button", "style": "tertiary" }
+        ]
+      }
+    },
+    {
+      "block": "content-cards",
+      "theme": "light",
+      "content": {
+        "heading": "Light theme — cards on the box surface",
+        "cards": [
+          { "heading": "Card one", "copy": "Box surface, heading and body on the light theme." },
+          { "heading": "Card two", "copy": "A second card to show separation from the page." },
+          { "heading": "Card three", "copy": "A third card for good measure." }
+        ]
+      }
+    },
+    {
+      "block": "cta-box",
+      "theme": "light",
+      "content": {
+        "heading": "Call-to-action box",
+        "copy": "A CTA box on the light theme with a primary action.",
+        "buttons": [ { "label": "Take action", "style": "primary" } ]
+      }
+    },
+    {
+      "block": "accordion",
+      "theme": "dark",
+      "content": {
+        "heading": "Dark theme — accordion",
+        "items": [
+          { "title": "First question", "copy": "Answer body text on the dark surface." },
+          { "title": "Second question", "copy": "Another answer to show borders and dividers on dark." }
+        ]
+      }
+    },
+    {
+      "block": "form-cta",
+      "theme": "dark",
+      "content": {
+        "heading": "Dark theme — form",
+        "copy": "Form fields should be light with dark text even on the dark theme.",
+        "form": "any contact form; placeholder text included"
+      }
+    },
+    {
+      "block": "quote-author",
+      "theme": "white",
+      "content": {
+        "quote": "A representative pull quote to show quote styling and the accent color.",
+        "author": "Jane Doe",
+        "role": "Title, Company"
+      }
+    }
+  ]
+}

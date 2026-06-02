@@ -19,6 +19,7 @@ yarn.lock
 .mcp.json
 .claude/settings.local.json
 .claude/site-data/
+.claude/skills/*-workspace/
 .playwright-mcp/
 *.sql
 *.log

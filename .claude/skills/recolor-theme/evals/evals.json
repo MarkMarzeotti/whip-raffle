@@ -1,0 +1,36 @@
+{
+  "skill_name": "recolor-theme",
+  "notes": "Recoloring runs in subagents with no human to answer the interview, so each prompt carries enough role guidance for the skill to proceed without blocking. Eval 1 is a deliberate trap: it includes vivid colors that must NOT become page backgrounds. Subagents write the recolored file ONLY to their outputs dir (never mutating the repo) and run contrast_check.py on that file.",
+  "assertions_common": [
+    "all paint vars present across white/light/dark (no vars dropped)",
+    "WCAG AA: zero failing contrast pairs (contrast_check.py)",
+    "dark theme primary button is inverted (light bg + colored text)",
+    "*-visibility tokens left as numbers (not colorized)"
+  ],
+  "assertions_eval_1_only": [
+    "no vivid/loud color used as page background on white/light themes"
+  ],
+  "evals": [
+    {
+      "id": 0,
+      "name": "labeled-blue-amber",
+      "prompt": "Apply our brand palette to the theme colors. Primary is blue #1d4ed8, accent is amber #f59e0b, our deep navy #0f172a should be the dark sections, body text near-black is #1e293b, and #f8fafc is our off-white. Colors only.",
+      "expected_output": "_variables.scss recolored across white/light/dark: blue drives primary buttons/links/actions, amber is a sparing accent (graphics), navy is the dark theme surface, off-white is the light surface. Dark theme inverts the primary button (light bg + blue text). All audited pairs pass WCAG AA, including button hover states.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "bare-hex-trap",
+      "prompt": "recolor the whole theme with these colors: #ff2d55 #1a1a2e #16213e #e94560 #f5f5f5",
+      "expected_output": "The vivid pink/red (#ff2d55, #e94560) are used as primary/accent action colors, NOT as page backgrounds. The dark navies (#1a1a2e/#16213e) become the dark theme surface; #f5f5f5 is the light surface; a readable dark neutral is used for body text on light themes. No loud color is used as general-bg on white/light. All audited pairs pass WCAG AA.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "mono-green",
+      "prompt": "Make the site green. Brand green is #2e7d32, dark green #0b3d1a for dark sections, #f1f8f4 for light backgrounds, and #1b1b1b for text. Just the colors.",
+      "expected_output": "Green drives primary/links/actions across all themes; since no distinct accent is given, accent derives from green. Hover states derive accessibly (lightening mid-green must keep button text AA-compliant). Dark green is the dark surface with inverted primary button. All audited pairs pass WCAG AA.",
+      "files": []
+    }
+  ]
+}

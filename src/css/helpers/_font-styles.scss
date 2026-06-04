@@ -81,6 +81,8 @@
 	font-size: $font-size-2xs;
 	font-family: $font-family-supertext;
 	line-height: 1.6;
+	letter-spacing: 20%;
+	text-transform: uppercase;
 
 	@if ( $margins ) {
 		margin-bottom: $spacing-margin-bottom-supertext;
@@ -102,6 +104,8 @@
 	font-size: $font-size-md;
 	font-family: $font-family-supertext;
 	line-height: 1.6;
+	letter-spacing: 20%;
+	text-transform: uppercase;
 
 	@if ( $margins ) {
 		margin-bottom: $spacing-margin-bottom-supertext-lg;

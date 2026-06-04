@@ -90,7 +90,7 @@ body.mobile-menu-open {
 
 		img {
 			width: auto;
-			height: r(48);
+			height: r(36);
 			object-fit: contain;
 		}
 	}
@@ -222,7 +222,7 @@ body.mobile-menu-open {
 
 		[class*="btn-"] {
 			width: 100%;
-			padding: $spacing-xs $spacing-sm;
+			padding: calc(#{$spacing-3xs} - 1px) calc(#{$spacing-sm} - 1px);
 			text-align: center;
 		}
 	}
@@ -639,6 +639,7 @@ body.mobile-menu-open {
 .utility-nav {
 	z-index: 999;
 	display: none;
+	padding-block: $spacing-4xs;
 	background-color: var(--general-bg);
 
 	@include media-breakpoint-up(lg) {

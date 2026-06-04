@@ -14,6 +14,18 @@
 				justify-content: center;
 			}
 		}
+
+		.has-content-width-10 & {
+			max-width: cols(10);
+		}
+
+		.has-content-width-8 & {
+			max-width: cols(8);
+		}
+
+		.has-content-width-6 & {
+			max-width: cols(6);
+		}
 	}
 
 	&.is-style-reduced-gap {

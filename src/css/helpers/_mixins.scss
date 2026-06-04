@@ -107,7 +107,7 @@
 @mixin btn-primary {
 	@include btn-reset;
 	@include action-button(false);
-	padding: calc(#{$spacing-xs} - 1px) calc(#{$spacing-sm} - 1px);
+	padding: calc(#{$spacing-2xs} - 1px) calc(#{$spacing-sm} - 1px);
 	color: var(--buttons-primary-text);
 	border: 1px solid var(--buttons-primary-border);
 	border-radius: $border-radius;
@@ -128,7 +128,7 @@
 @mixin btn-secondary {
 	@include btn-reset;
 	@include action-button(false);
-	padding: calc(#{$spacing-xs} - 1px) calc(#{$spacing-sm} - 1px);
+	padding: calc(#{$spacing-2xs} - 1px) calc(#{$spacing-sm} - 1px);
 	color: var(--buttons-secondary-text);
 	border: 1px solid var(--buttons-secondary-border);
 	border-radius: $border-radius;

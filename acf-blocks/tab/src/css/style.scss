@@ -117,7 +117,7 @@
 	}
 
 	&__content {
-		padding: $spacing-md;
+		padding: 0 $spacing-md $spacing-md $spacing-md;
 
 		.block-tabs--inline & {
 			@include media-breakpoint-up(md) {

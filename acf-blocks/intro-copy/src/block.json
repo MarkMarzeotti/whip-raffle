@@ -25,6 +25,7 @@
 		],
 		"anchor": true,
 		"alignContent": false,
+		"contentWidth": true,
 		"multiple": true,
 		"theme": true,
 		"spacing": {
